@@ -1,0 +1,27 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Traceback (most recent call last):
+  File "/root/autodl-tmp/mbrl/.libsignal_workspaces/hzbig__v4_02_hzbig_mplight_default_seed0/run.py", line 80, in <module>
+    test = Runner(args)
+  File "/root/autodl-tmp/mbrl/.libsignal_workspaces/hzbig__v4_02_hzbig_mplight_default_seed0/run.py", line 43, in __init__
+    self.config, self.duplicate_config = build_config(pArgs)
+  File "/root/autodl-tmp/mbrl/.libsignal_workspaces/hzbig__v4_02_hzbig_mplight_default_seed0/utils/logger.py", line 98, in build_config
+    config, duplicates_warning = load_config(agent_name)
+  File "/root/autodl-tmp/mbrl/.libsignal_workspaces/hzbig__v4_02_hzbig_mplight_default_seed0/utils/logger.py", line 114, in load_config
+    direct_config = yaml.load(open(path, "r"), Loader=yaml.Loader)
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/__init__.py", line 79, in load
+    loader = Loader(stream)
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/loader.py", line 44, in __init__
+    Reader.__init__(self, stream)
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/reader.py", line 85, in __init__
+    self.determine_encoding()
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/reader.py", line 135, in determine_encoding
+    self.update(1)
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/reader.py", line 169, in update
+    self.check_printable(data)
+  File "/root/autodl-tmp/venv/lib/python3.10/site-packages/yaml/reader.py", line 143, in check_printable
+    raise ReaderError(self.name, position, ord(character),
+yaml.reader.ReaderError: unacceptable character #x0001: special characters are not allowed
+  in "./configs/tsc/mplight.yml", position 1031

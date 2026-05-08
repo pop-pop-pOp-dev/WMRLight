@@ -1,0 +1,23 @@
+{
+  "mtt": 1045.5027,
+  "mth": 8952.0,
+  "mq": 7.5616,
+  "ar": 0.0,
+  "pe": 1045.5027,
+  "episodes": 1,
+  "reward_final": -754.0662,
+  "delay_final": 0.0251,
+  "status": "ok",
+  "agent": "colight",
+  "dataset": "lsr10x10",
+  "method": "colight",
+  "tag": "default",
+  "seed": 0,
+  "episodes_requested": 25,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 3911.147,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

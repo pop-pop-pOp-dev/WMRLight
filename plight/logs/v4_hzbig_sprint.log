@@ -1,0 +1,23 @@
+[source-pool] 2 ckpts: ['plight_jn1_seed0', 'plight_jn2_seed0']
+[wave 0] launching 3 jobs with max_workers=9
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=0 rc=2 mtt=None
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=1 rc=2 mtt=None
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=2 rc=2 mtt=None
+[wave 1] launching 6 jobs with max_workers=9
+[done] wave=1 dataset=hzbig method=iql tag=default seed=1 rc=2 mtt=None
+[done] wave=1 dataset=hzbig method=iql tag=default seed=0 rc=2 mtt=None
+[done] wave=1 dataset=hzbig method=frap tag=default seed=0 rc=2 mtt=None
+[done] wave=1 dataset=hzbig method=frap tag=default seed=1 rc=2 mtt=None
+[done] wave=1 dataset=hzbig method=frap tag=default seed=2 rc=2 mtt=None
+[done] wave=1 dataset=hzbig method=iql tag=default seed=2 rc=2 mtt=None
+[wave 2] launching 9 jobs with max_workers=9
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=0 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=0 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=2 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=colight tag=default seed=1 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=1 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=colight tag=default seed=0 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=colight tag=default seed=2 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=2 rc=2 mtt=None
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=1 rc=2 mtt=None
+[wave 3] launching 3 jobs with max_workers=9

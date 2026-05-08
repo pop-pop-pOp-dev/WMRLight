@@ -1,0 +1,82 @@
+{
+  "log_root": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain",
+  "datasets": [
+    "jn1",
+    "jn2"
+  ],
+  "seeds_attempted": [
+    0,
+    1,
+    2
+  ],
+  "best_per_dataset": {
+    "jn1": {
+      "chosen_seed": 1,
+      "final_mtt": 431.83041757119145
+    },
+    "jn2": {
+      "chosen_seed": 0,
+      "final_mtt": 340.57479284779765
+    }
+  },
+  "ckpts": [
+    "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain/plight_jn1_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain/plight_jn2_seed0/model.pt"
+  ],
+  "all_results": [
+    {
+      "dataset": "jn1",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 595.66,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed0.pt",
+      "final_mtt": 447.33329076746264,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 597.91,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed1.pt",
+      "final_mtt": 431.83041757119145,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 605.66,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed2.pt",
+      "final_mtt": 437.12258970757244,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 606.93,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed0.pt",
+      "final_mtt": 340.57479284779765,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 608.05,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed2.pt",
+      "final_mtt": 346.8748364587876,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 616.08,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed1.pt",
+      "final_mtt": 402.8291539467946,
+      "stdout_tail": ""
+    }
+  ]
+}

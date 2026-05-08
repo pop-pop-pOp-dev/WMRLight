@@ -1,0 +1,23 @@
+dataset,method,best_mean_mtt,best_min_mtt,best_std_mtt,n_seeds,improvement_vs_best_learning_pct
+jn3,WMRLight (ours),340.60,339.57,1.42,3,4.72
+jn3,IQL (DQN),357.47,345.41,14.90,3,
+jn3,PressLight,377.90,362.12,17.55,3,
+jn3,CoLight,445.45,424.64,18.34,3,
+jn3,MPLight,476.89,461.38,14.12,3,
+jn3,FRAP,537.09,528.80,7.27,3,
+hzbig,WMRLight (ours),286.76,286.69,0.10,3,2.14
+hzbig,IQL (DQN),293.04,292.60,0.38,3,
+hzbig,PressLight,297.65,295.88,1.77,3,
+hzbig,CoLight,304.43,302.92,1.31,3,
+nc24,WMRLight (ours),301.88,298.21,3.47,3,30.80
+nc24,CoLight,436.22,424.67,10.31,3,
+nc24,PressLight,495.92,475.03,19.78,3,
+nc24,IQL (DQN),519.73,481.78,33.86,3,
+nc24,MPLight,714.71,629.87,124.08,3,
+nc24,FRAP,851.23,838.76,11.52,3,
+lsr10x10,WMRLight (ours),404.46,402.08,2.08,3,16.56
+lsr10x10,PressLight,484.73,477.56,6.81,3,
+lsr10x10,IQL (DQN),508.74,482.26,22.94,3,
+lsr10x10,CoLight,642.63,637.76,4.87,3,
+lsr10x10,MPLight,875.26,788.38,110.54,3,
+lsr10x10,FRAP,1492.02,1475.16,21.66,3,

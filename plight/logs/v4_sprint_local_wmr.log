@@ -1,0 +1,26 @@
+[source-pool] 3 ckpts: ['plight_jn1_seed0', 'plight_jn2_seed0', 'plight_ny16x3_seed0']
+[wave 3] launching 12 jobs with max_workers=4
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=1 rc=0 mtt=272.5740288297093
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=2 rc=0 mtt=272.8764964573662
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=0 rc=0 mtt=272.3254336672367
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=0 rc=0 mtt=184.94723796033995
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=0 rc=0 mtt=201.95948713382603
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=1 rc=0 mtt=185.45254957507083
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=2 rc=0 mtt=184.4058073654391
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=1 rc=0 mtt=211.442881310658
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=2 rc=0 mtt=203.68854064642508
+[done] wave=3 dataset=lsr10x10 method=wmrlight tag=wm_main seed=0 rc=0 mtt=324.665
+[done] wave=3 dataset=lsr10x10 method=wmrlight tag=wm_main seed=1 rc=0 mtt=337.1814444444444
+[done] wave=3 dataset=lsr10x10 method=wmrlight tag=wm_main seed=2 rc=0 mtt=347.0705
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 472, in <module>
+    main()
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 462, in main
+    verdict = check_t2(rows)
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 321, in check_t2
+    maxpressure = min(
+ValueError: min() arg is an empty sequence

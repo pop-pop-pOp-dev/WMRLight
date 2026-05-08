@@ -1,0 +1,50 @@
+{
+  "jn3": {
+    "best_non_wm": "iql",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "improvement_vs_best_percent": -0.39319342556208725,
+    "improvement_vs_maxpressure_percent": 54.222140190220344,
+    "ok": false
+  },
+  "hz4x4_real": {
+    "best_non_wm": "colight",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "bc0.8",
+    "improvement_vs_best_percent": -0.25784380428786324,
+    "improvement_vs_maxpressure_percent": 39.54770011762521,
+    "ok": false
+  },
+  "ny16x3": {
+    "best_non_wm": "iql",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "bc1",
+    "improvement_vs_best_percent": 65.2647057698041,
+    "improvement_vs_maxpressure_percent": 71.20262337066792,
+    "ok": true
+  },
+  "newyork": {
+    "best_non_wm": "colight",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "improvement_vs_best_percent": -17.508852833352666,
+    "improvement_vs_maxpressure_percent": 18.35004181186937,
+    "ok": false
+  },
+  "nc24": {
+    "best_non_wm": "maxpressure",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "improvement_vs_best_percent": 44.02940601708918,
+    "improvement_vs_maxpressure_percent": 44.02940601708918,
+    "ok": true
+  },
+  "hzbig": {
+    "best_non_wm": "colight",
+    "best_non_wm_tag": "default",
+    "best_wm_tag": "bc1",
+    "improvement_vs_best_percent": -11.955638778886753,
+    "improvement_vs_maxpressure_percent": 16.440395090622868,
+    "ok": false
+  }
+}

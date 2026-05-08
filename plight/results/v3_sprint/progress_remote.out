@@ -1,0 +1,93 @@
+[done] wave=2 dataset=newyork method=plight tag=default seed=1 rc=0 mtt=810.3638253638254
+[done] wave=2 dataset=nc24 method=colight tag=default seed=0 rc=0 mtt=232.9664345652562
+[done] wave=2 dataset=nc24 method=attentionlight tag=default seed=0 rc=0 mtt=636.6805927512944
+[done] wave=2 dataset=newyork method=colight tag=default seed=2 rc=0 mtt=548.3122283122283
+[done] wave=2 dataset=newyork method=attentionlight tag=default seed=2 rc=0 mtt=711.5265545265545
+[done] wave=2 dataset=nc24 method=plight tag=default seed=0 rc=0 mtt=631.7121942510266
+[done] wave=2 dataset=nc24 method=colight tag=default seed=1 rc=0 mtt=206.60578468130691
+[done] wave=2 dataset=nc24 method=attentionlight tag=default seed=1 rc=0 mtt=636.6805927512944
+[done] wave=2 dataset=nc24 method=plight tag=default seed=1 rc=0 mtt=651.9275129441171
+[done] wave=2 dataset=nc24 method=colight tag=default seed=2 rc=0 mtt=258.70665952508483
+[done] wave=2 dataset=newyork method=plight tag=default seed=2 rc=0 mtt=730.014553014553
+[done] wave=2 dataset=nc24 method=attentionlight tag=default seed=2 rc=0 mtt=636.6805927512944
+[done] wave=2 dataset=nc24 method=plight tag=default seed=2 rc=0 mtt=562.4213533297625
+[done] wave=2 dataset=hzbig method=colight tag=default seed=0 rc=0 mtt=270.81194029850747
+[done] wave=2 dataset=hzbig method=attentionlight tag=default seed=0 rc=0 mtt=331.8380597014925
+[done] wave=2 dataset=hzbig method=colight tag=default seed=1 rc=0 mtt=272.66641791044776
+[done] wave=2 dataset=hzbig method=attentionlight tag=default seed=1 rc=0 mtt=295.9492537313433
+[done] wave=2 dataset=hzbig method=plight tag=default seed=0 rc=0 mtt=268.8723880597015
+[done] wave=2 dataset=hzbig method=plight tag=default seed=1 rc=0 mtt=268.2917910447761
+[done] wave=2 dataset=hzbig method=colight tag=default seed=2 rc=0 mtt=272.4440298507463
+[done] wave=2 dataset=hzbig method=attentionlight tag=default seed=2 rc=0 mtt=361.11119402985076
+[done] wave=2 dataset=hzbig method=plight tag=default seed=2 rc=0 mtt=285.9037313432836
+[wave 3] launching 18 jobs with max_workers=6
+[done] wave=3 dataset=hz4x4_real method=wmrlight tag=wm_main seed=0 rc=0 mtt=294.36664659843467
+[done] wave=3 dataset=hz4x4_real method=wmrlight tag=wm_main seed=1 rc=0 mtt=293.91992775436483
+[done] wave=3 dataset=hz4x4_real method=wmrlight tag=wm_main seed=2 rc=0 mtt=294.5165562913907
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=0 rc=0 mtt=254.57581338244322
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=1 rc=0 mtt=251.97912829957028
+[done] wave=3 dataset=jn3 method=wmrlight tag=wm_main seed=2 rc=0 mtt=253.38060159607122
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=0 rc=0 mtt=210.71901408450705
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=1 rc=0 mtt=195.29507042253522
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=2 rc=0 mtt=207.62394366197182
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=2 rc=0 mtt=203.67541510444565
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=1 rc=0 mtt=228.24799143010176
+[done] wave=3 dataset=nc24 method=wmrlight tag=wm_main seed=0 rc=0 mtt=226.9362613818961
+[done] wave=3 dataset=newyork method=wmrlight tag=wm_main seed=0 rc=0 mtt=769.6329616329616
+[done] wave=3 dataset=newyork method=wmrlight tag=wm_main seed=1 rc=0 mtt=750.9625779625779
+[done] wave=3 dataset=newyork method=wmrlight tag=wm_main seed=2 rc=0 mtt=738.2693252693252
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=0 rc=0 mtt=268.5164179104478
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=2 rc=0 mtt=268.37014925373137
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=1 rc=0 mtt=267.99477611940296
+[wave 4] launching 36 jobs with max_workers=6
+[done] wave=4 dataset=jn3 method=wmrlight tag=bc0.8 seed=0 rc=0 mtt=254.87722529158992
+[done] wave=4 dataset=jn3 method=wmrlight tag=wm_r0.05_c0.05 seed=0 rc=0 mtt=254.28974831184775
+[done] wave=4 dataset=jn3 method=wmrlight tag=wm_r0.3_c0.1 seed=0 rc=0 mtt=252.9732965009208
+[done] wave=4 dataset=jn3 method=wmrlight tag=bc1 seed=0 rc=0 mtt=254.6451810926949
+[done] wave=4 dataset=jn3 method=wmrlight tag=wm_r0.1_c0.1 seed=0 rc=0 mtt=253.88796807857582
+[done] wave=4 dataset=jn3 method=wmrlight tag=bc0.3 seed=0 rc=0 mtt=252.58594229588704
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=bc0.3 seed=0 rc=0 mtt=293.9307645996388
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=bc1 seed=0 rc=0 mtt=294.367850692354
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=wm_r0.3_c0.1 seed=0 rc=0 mtt=296.29560505719445
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=wm_r0.05_c0.05 seed=0 rc=0 mtt=294.52317880794703
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=wm_r0.1_c0.1 seed=0 rc=0 mtt=293.7049969897652
+[done] wave=4 dataset=hz4x4_real method=wmrlight tag=bc0.8 seed=0 rc=0 mtt=294.001806140879
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=bc0.3 seed=0 rc=0 mtt=225.7218309859155
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=bc0.8 seed=0 rc=0 mtt=201.72957746478872
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=bc1 seed=0 rc=0 mtt=210.1669014084507
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=wm_r0.05_c0.05 seed=0 rc=0 mtt=210.05281690140845
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=wm_r0.3_c0.1 seed=0 rc=0 mtt=207.00352112676057
+[done] wave=4 dataset=ny16x3 method=wmrlight tag=wm_r0.1_c0.1 seed=0 rc=0 mtt=200.46901408450705
+---csv tail---
+4,jn3,wmrlight,bc1,0,v3_04_jn3_wmrlight_bc1_seed0,0,190.436,254.6451810926949
+"
+4,jn3,wmrlight,wm_r0.1_c0.1,0,v3_04_jn3_wmrlight_wm_r0.1_c0.1_seed0,0,191.131,253.88796807857582
+"
+4,jn3,wmrlight,bc0.3,0,v3_04_jn3_wmrlight_bc0.3_seed0,0,191.887,252.58594229588704
+"
+4,hz4x4_real,wmrlight,bc0.3,0,v3_04_hz4x4_real_wmrlight_bc0.3_seed0,0,177.524,293.9307645996388
+"
+4,hz4x4_real,wmrlight,bc1,0,v3_04_hz4x4_real_wmrlight_bc1_seed0,0,178.02,294.367850692354
+"
+4,hz4x4_real,wmrlight,wm_r0.3_c0.1,0,v3_04_hz4x4_real_wmrlight_wm_r0.3_c0.1_seed0,0,176.595,296.29560505719445
+"
+4,hz4x4_real,wmrlight,wm_r0.05_c0.05,0,v3_04_hz4x4_real_wmrlight_wm_r0.05_c0.05_seed0,0,179.569,294.52317880794703
+"
+4,hz4x4_real,wmrlight,wm_r0.1_c0.1,0,v3_04_hz4x4_real_wmrlight_wm_r0.1_c0.1_seed0,0,180.383,293.7049969897652
+"
+4,hz4x4_real,wmrlight,bc0.8,0,v3_04_hz4x4_real_wmrlight_bc0.8_seed0,0,182.791,294.001806140879
+"
+4,ny16x3,wmrlight,bc0.3,0,v3_04_ny16x3_wmrlight_bc0.3_seed0,0,108.55,225.7218309859155
+"
+4,ny16x3,wmrlight,bc0.8,0,v3_04_ny16x3_wmrlight_bc0.8_seed0,0,110.796,201.72957746478872
+"
+4,ny16x3,wmrlight,bc1,0,v3_04_ny16x3_wmrlight_bc1_seed0,0,111.017,210.1669014084507
+"
+4,ny16x3,wmrlight,wm_r0.05_c0.05,0,v3_04_ny16x3_wmrlight_wm_r0.05_c0.05_seed0,0,109.618,210.05281690140845
+"
+4,ny16x3,wmrlight,wm_r0.3_c0.1,0,v3_04_ny16x3_wmrlight_wm_r0.3_c0.1_seed0,0,109.624,207.00352112676057
+"
+4,ny16x3,wmrlight,wm_r0.1_c0.1,0,v3_04_ny16x3_wmrlight_wm_r0.1_c0.1_seed0,0,110.629,200.46901408450705
+"
+---procs---
+0

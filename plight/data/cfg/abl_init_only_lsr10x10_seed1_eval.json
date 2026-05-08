@@ -1,0 +1,12 @@
+{
+  "interval": 1.0,
+  "seed": 1,
+  "laneChange": false,
+  "dir": "/root/autodl-tmp/mbrl/plight/data/LibSignal/10_10/",
+  "roadnetFile": "roadnet_10_10.json",
+  "flowFile": "lsr10x10_med.json",
+  "rlTrafficLight": true,
+  "saveReplay": false,
+  "roadnetLogFile": "roadnetLogFile.json",
+  "replayLogFile": "replayLogFile.txt"
+}

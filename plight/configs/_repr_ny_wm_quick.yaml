@@ -1,0 +1,44 @@
+device: cuda
+env:
+  action_interval: 15
+  cityflow_threads: 6
+  episode_seconds: 1800
+  min_action_time: 15
+log:
+  save_every_episode: 3
+model:
+  attn_heads: 4
+  hidden_dim: 64
+  model_mode: EDQ
+seed: 0
+train:
+  batch_size: 128
+  episodes: 3
+  epsilon_decay_episodes: 3
+  epsilon_end: 0.05
+  epsilon_start: 0.8
+  eval_episodes: 0
+  gamma: 0.99
+  lr: 0.001
+  max_grad_norm: 5.0
+  replay_size: 8000
+  target_update_steps: 5
+  train_every: 4
+  warmup_size: 1000
+transfer:
+  lambda_decay: 0.95
+  random_action_prob: 0.05
+  similarity_window_steps: 30
+wm:
+  bc_loss_coef: 0.5
+  bc_margin: 0.0
+  bc_start_after_episode: 0
+  enabled: true
+  err_ema_momentum: 0.99
+  err_gate_mul: 2.0
+  latent_consistency_coef: 0.0
+  mve_horizon: 0
+  reward_loss_coef: 0.0
+  sim_beta: 1.0
+  sim_horizon: 1
+  start_after_episode: 0

@@ -1,0 +1,22 @@
+{
+  "mtt": null,
+  "mth": null,
+  "mq": null,
+  "ar": null,
+  "pe": null,
+  "episodes": 0,
+  "reward_final": null,
+  "status": "no_final_line",
+  "agent": "frap",
+  "dataset": "lsr10x10",
+  "method": "frap",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 15,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 5594.736,
+  "returncode": -9,
+  "framework": "libsignal_official"
+}

@@ -1,0 +1,10 @@
+[v4_pretrain] launching 6 jobs (parallel=6) seeds=[0, 1, 2]
+[done rc=0] dataset=jn1 seed=0 elapsed=237.97 mtt=882.0641042012514
+[done rc=0] dataset=jn1 seed=2 elapsed=238.02 mtt=976.1224620099604
+[done rc=0] dataset=jn1 seed=1 elapsed=239.27 mtt=1034.3910100881114
+[done rc=0] dataset=jn2 seed=2 elapsed=241.88 mtt=966.44286960314
+[done rc=0] dataset=jn2 seed=0 elapsed=246.81 mtt=1155.1216746620148
+[done rc=0] dataset=jn2 seed=1 elapsed=247.23 mtt=765.6096816397733
+[best] jn1 -> seed0 mtt=882.06
+[best] jn2 -> seed1 mtt=765.61
+[v4_pretrain] wrote /root/autodl-tmp/mbrl/plight/logs_v4_pretrain/summary.json

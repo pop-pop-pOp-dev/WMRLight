@@ -1,0 +1,54 @@
+{
+  "jn3": {
+    "n": 1,
+    "mean_diff": -0.3210558624923294,
+    "p_value": 1.0,
+    "note": "n<2",
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "best_baseline_method": "iql",
+    "best_baseline_tag": "default"
+  },
+  "hz4x4_real": {
+    "n": 1,
+    "mean_diff": 1.1192052980132416,
+    "p_value": 1.0,
+    "note": "n<2",
+    "best_wm_tag": "bc0.8",
+    "best_baseline_method": "colight",
+    "best_baseline_tag": "default"
+  },
+  "ny16x3": {
+    "n": 1,
+    "mean_diff": -218.91056338028167,
+    "p_value": 1.0,
+    "note": "n<2",
+    "best_wm_tag": "bc1",
+    "best_baseline_method": "iql",
+    "best_baseline_tag": "default"
+  },
+  "newyork": {
+    "n": 1,
+    "mean_diff": 115.13381213381206,
+    "p_value": 1.0,
+    "note": "n<2",
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "best_baseline_method": "colight",
+    "best_baseline_tag": "default"
+  },
+  "nc24": {
+    "n": 3,
+    "mean_diff": -173.2414449800631,
+    "p_value": 0.000999000999000999,
+    "best_wm_tag": "wm_r0.3_c0.1",
+    "best_baseline_method": "maxpressure",
+    "best_baseline_tag": "default"
+  },
+  "hzbig": {
+    "n": 3,
+    "mean_diff": 39.833333333333314,
+    "p_value": 0.03296703296703297,
+    "best_wm_tag": "bc1",
+    "best_baseline_method": "colight",
+    "best_baseline_tag": "default"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "interval": 1.0,
+  "seed": 1,
+  "laneChange": false,
+  "dir": "/root/autodl-tmp/mbrl/plight/data/Nanchang/nc24/",
+  "roadnetFile": "roadnet_nc24.json",
+  "flowFile": "nc24.json",
+  "rlTrafficLight": true,
+  "saveReplay": false,
+  "roadnetLogFile": "roadnetLogFile.json",
+  "replayLogFile": "replayLogFile.txt"
+}

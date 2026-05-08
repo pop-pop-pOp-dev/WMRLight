@@ -1,0 +1,14 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+saveReplay is not set to true in config file!
+building world...
+creating intersections...
+intersections created.
+parsing roads...
+roads parsed.
+world built.
+Maxpressure Agent has no Network model
+2026-04-29 16:22:44 (INFO): Final Travel Time is 316.7475, mean rewards: -177.9074, queue: 1.9811, delay: 1.1722, throughput: 2327
+2026-04-29 16:22:44 (INFO): Total time taken: 10.695057392120361

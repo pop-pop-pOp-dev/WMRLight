@@ -1,0 +1,58 @@
+[source-pool] skipped (only baseline waves requested)
+[wave 2] launching 36 jobs with max_workers=36
+[done] wave=2 dataset=lsr10x10 method=mplight tag=default seed=1 rc=0 mtt=791.5631
+[done] wave=2 dataset=lsr10x10 method=mplight tag=default seed=0 rc=0 mtt=797.6705
+[done] wave=2 dataset=lsr10x10 method=mplight tag=default seed=2 rc=0 mtt=803.1486
+[done] wave=2 dataset=jn3 method=mplight tag=default seed=2 rc=0 mtt=548.8154
+[done] wave=2 dataset=lsr10x10 method=colight tag=default seed=2 rc=0 mtt=1045.4567
+[done] wave=2 dataset=jn3 method=mplight tag=default seed=1 rc=0 mtt=811.8842
+[done] wave=2 dataset=lsr10x10 method=colight tag=default seed=1 rc=0 mtt=1123.8348
+[done] wave=2 dataset=lsr10x10 method=colight tag=default seed=0 rc=0 mtt=1048.2931
+[done] wave=2 dataset=jn3 method=mplight tag=default seed=0 rc=0 mtt=701.8268
+[done] wave=2 dataset=jn3 method=colight tag=default seed=2 rc=0 mtt=1050.6057
+[done] wave=2 dataset=jn3 method=colight tag=default seed=0 rc=0 mtt=1244.543
+[done] wave=2 dataset=jn3 method=colight tag=default seed=1 rc=0 mtt=1227.0501
+[done] wave=2 dataset=ny16x3 method=mplight tag=default seed=1 rc=0 mtt=1639.2734
+[done] wave=2 dataset=ny16x3 method=mplight tag=default seed=0 rc=0 mtt=1696.8569
+[done] wave=2 dataset=ny16x3 method=mplight tag=default seed=2 rc=0 mtt=1708.148
+[done] wave=2 dataset=nc24 method=mplight tag=default seed=2 rc=0 mtt=1053.3768
+[done] wave=2 dataset=nc24 method=mplight tag=default seed=1 rc=0 mtt=908.7863
+[done] wave=2 dataset=nc24 method=mplight tag=default seed=0 rc=0 mtt=1165.6049
+[done] wave=2 dataset=nc24 method=colight tag=default seed=2 rc=0 mtt=1295.6695
+[done] wave=2 dataset=nc24 method=colight tag=default seed=0 rc=0 mtt=1292.9305
+[done] wave=2 dataset=nc24 method=colight tag=default seed=1 rc=0 mtt=1319.9626
+[done] wave=2 dataset=jn3 method=presslight tag=default seed=1 rc=0 mtt=1006.2777
+[done] wave=2 dataset=jn3 method=presslight tag=default seed=2 rc=0 mtt=1001.9555
+[done] wave=2 dataset=jn3 method=presslight tag=default seed=0 rc=0 mtt=946.2741
+[done] wave=2 dataset=ny16x3 method=colight tag=default seed=0 rc=0 mtt=1686.7291
+[done] wave=2 dataset=ny16x3 method=colight tag=default seed=2 rc=0 mtt=1695.2996
+[done] wave=2 dataset=ny16x3 method=colight tag=default seed=1 rc=0 mtt=1499.9062
+[done] wave=2 dataset=nc24 method=presslight tag=default seed=2 rc=0 mtt=1139.5
+[done] wave=2 dataset=nc24 method=presslight tag=default seed=0 rc=0 mtt=1084.773
+[done] wave=2 dataset=nc24 method=presslight tag=default seed=1 rc=0 mtt=1191.8565
+[done] wave=2 dataset=lsr10x10 method=presslight tag=default seed=0 rc=0 mtt=1804.0
+[done] wave=2 dataset=lsr10x10 method=presslight tag=default seed=2 rc=0 mtt=1804.0
+[done] wave=2 dataset=lsr10x10 method=presslight tag=default seed=1 rc=0 mtt=1804.0
+[done] wave=2 dataset=ny16x3 method=presslight tag=default seed=2 rc=0 mtt=1150.8623
+[done] wave=2 dataset=ny16x3 method=presslight tag=default seed=0 rc=0 mtt=1289.6785
+[done] wave=2 dataset=ny16x3 method=presslight tag=default seed=1 rc=0 mtt=1569.4465
+{
+  "jn3": {
+    "ok": false,
+    "reason": "no WMRLight rows"
+  },
+  "ny16x3": {
+    "ok": false,
+    "reason": "no WMRLight rows"
+  },
+  "nc24": {
+    "ok": false,
+    "reason": "no WMRLight rows"
+  },
+  "lsr10x10": {
+    "ok": false,
+    "reason": "no WMRLight rows"
+  },
+  "overall_ok": false
+}
+[sprint] total wall-clock: 3.59h, rows: 36

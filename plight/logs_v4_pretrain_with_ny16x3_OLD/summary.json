@@ -1,0 +1,115 @@
+{
+  "log_root": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain",
+  "datasets": [
+    "jn1",
+    "jn2",
+    "ny16x3"
+  ],
+  "seeds_attempted": [
+    0,
+    1,
+    2
+  ],
+  "best_per_dataset": {
+    "jn1": {
+      "chosen_seed": 2,
+      "final_mtt": 250.58737151248164
+    },
+    "jn2": {
+      "chosen_seed": 2,
+      "final_mtt": 254.42068361086766
+    },
+    "ny16x3": {
+      "chosen_seed": 0,
+      "final_mtt": 332.5823943661972
+    }
+  },
+  "ckpts": [
+    "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain/plight_jn1_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain/plight_jn2_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain/plight_ny16x3_seed0/model.pt"
+  ],
+  "all_results": [
+    {
+      "dataset": "jn1",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 105.04,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed0.pt",
+      "final_mtt": 252.37555066079295,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 105.28,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed2.pt",
+      "final_mtt": 250.58737151248164,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 105.58,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn1_seed1.pt",
+      "final_mtt": 252.12885462555067,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 103.6,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed2.pt",
+      "final_mtt": 254.42068361086766,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 106.97,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed1.pt",
+      "final_mtt": 261.7269938650307,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 108.22,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_jn2_seed0.pt",
+      "final_mtt": 390.3656879929886,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "ny16x3",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 239.79,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_ny16x3_seed1.pt",
+      "final_mtt": 511.93450704225353,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "ny16x3",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 247.74,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_ny16x3_seed0.pt",
+      "final_mtt": 332.5823943661972,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "ny16x3",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 248.28,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v4_pretrain_runs/pretrained/plight_ny16x3_seed2.pt",
+      "final_mtt": 398.21971830985916,
+      "stdout_tail": ""
+    }
+  ]
+}

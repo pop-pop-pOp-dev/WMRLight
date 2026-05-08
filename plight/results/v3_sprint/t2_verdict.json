@@ -1,0 +1,51 @@
+{
+  "jn3": {
+    "ok": false,
+    "wm_best_mtt": 252.7415592387968,
+    "second_best_mtt": 251.75168815224063,
+    "maxpressure_mtt": 552.1043585021486,
+    "improvement_vs_second": -0.003931934255620872,
+    "improvement_vs_maxpressure": 0.5422214019022035
+  },
+  "hz4x4_real": {
+    "ok": false,
+    "wm_best_mtt": 293.94521372667066,
+    "second_best_mtt": 293.189243427654,
+    "maxpressure_mtt": 486.2432269717038,
+    "improvement_vs_second": -0.0025784380428786322,
+    "improvement_vs_maxpressure": 0.3954770011762521
+  },
+  "ny16x3": {
+    "ok": true,
+    "wm_best_mtt": 234.38732394366198,
+    "second_best_mtt": 674.781455399061,
+    "maxpressure_mtt": 813.919014084507,
+    "improvement_vs_second": 0.652647057698041,
+    "improvement_vs_maxpressure": 0.7120262337066792
+  },
+  "newyork": {
+    "ok": false,
+    "wm_best_mtt": 663.972027972028,
+    "second_best_mtt": 565.040005040005,
+    "maxpressure_mtt": 813.1933471933472,
+    "improvement_vs_second": -0.17508852833352667,
+    "improvement_vs_maxpressure": 0.18350041811869372
+  },
+  "nc24": {
+    "ok": true,
+    "wm_best_mtt": 220.22615009224543,
+    "second_best_mtt": 393.46759507230854,
+    "maxpressure_mtt": 393.46759507230854,
+    "improvement_vs_second": 0.4402940601708918,
+    "improvement_vs_maxpressure": 0.4402940601708918
+  },
+  "hzbig": {
+    "ok": false,
+    "wm_best_mtt": 373.0094527363184,
+    "second_best_mtt": 333.1761194029851,
+    "maxpressure_mtt": 446.39925373134326,
+    "improvement_vs_second": -0.11955638778886753,
+    "improvement_vs_maxpressure": 0.16440395090622867
+  },
+  "overall_ok": false
+}

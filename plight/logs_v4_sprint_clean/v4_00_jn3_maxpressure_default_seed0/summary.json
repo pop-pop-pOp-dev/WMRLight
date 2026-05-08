@@ -1,0 +1,23 @@
+{
+  "mtt": 421.2221,
+  "mth": 7617.0,
+  "mq": 35.7558,
+  "ar": 0.0,
+  "pe": 421.2221,
+  "episodes": 1,
+  "reward_final": -837.9708,
+  "delay_final": 4.6731,
+  "status": "ok",
+  "agent": "maxpressure",
+  "dataset": "jn3",
+  "method": "maxpressure",
+  "tag": "default",
+  "seed": 0,
+  "episodes_requested": 30,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 29.315,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

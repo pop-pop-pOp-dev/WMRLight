@@ -1,0 +1,181 @@
+{
+  "log_root": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain",
+  "datasets": [
+    "jn1",
+    "jn2",
+    "hz1",
+    "hz2",
+    "hz4"
+  ],
+  "seeds_attempted": [
+    0,
+    1,
+    2
+  ],
+  "best_per_dataset": {
+    "jn1": {
+      "chosen_seed": 2,
+      "final_mtt": 249.8281938325991
+    },
+    "jn2": {
+      "chosen_seed": 1,
+      "final_mtt": 326.4355828220859
+    },
+    "hz1": {
+      "chosen_seed": 1,
+      "final_mtt": 347.68248275862067
+    },
+    "hz2": {
+      "chosen_seed": 2,
+      "final_mtt": 273.32203994293866
+    },
+    "hz4": {
+      "chosen_seed": 2,
+      "final_mtt": 369.088113813676
+    }
+  },
+  "ckpts": [
+    "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain/plight_hz1_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain/plight_hz2_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain/plight_hz4_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain/plight_jn1_seed0/model.pt",
+    "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain/plight_jn2_seed0/model.pt"
+  ],
+  "all_results": [
+    {
+      "dataset": "jn2",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 101.66,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn2_seed1.pt",
+      "final_mtt": 326.4355828220859,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 102.93,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn1_seed2.pt",
+      "final_mtt": 249.8281938325991,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 102.98,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn1_seed1.pt",
+      "final_mtt": 251.48715124816445,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn1",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 103.29,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn1_seed0.pt",
+      "final_mtt": 252.80249632892804,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 104.77,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn2_seed2.pt",
+      "final_mtt": 522.7285276073619,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "jn2",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 107.63,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_jn2_seed0.pt",
+      "final_mtt": 649.4149868536372,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz1",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 101.13,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz1_seed0.pt",
+      "final_mtt": 398.2132413793103,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz2",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 98.97,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz2_seed1.pt",
+      "final_mtt": 273.6276747503566,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz2",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 104.18,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz2_seed0.pt",
+      "final_mtt": 274.0046362339515,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz1",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 105.45,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz1_seed2.pt",
+      "final_mtt": 348.43006896551725,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz1",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 105.64,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz1_seed1.pt",
+      "final_mtt": 347.68248275862067,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz2",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 103.43,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz2_seed2.pt",
+      "final_mtt": 273.32203994293866,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz4",
+      "seed": 0,
+      "returncode": 0,
+      "elapsed_sec": 80.45,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz4_seed0.pt",
+      "final_mtt": 590.2113354749886,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz4",
+      "seed": 1,
+      "returncode": 0,
+      "elapsed_sec": 82.41,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz4_seed1.pt",
+      "final_mtt": 574.7519504359798,
+      "stdout_tail": ""
+    },
+    {
+      "dataset": "hz4",
+      "seed": 2,
+      "returncode": 0,
+      "elapsed_sec": 86.16,
+      "ckpt": "/root/autodl-tmp/mbrl/plight/logs_v3_pretrain_runs/pretrained/plight_hz4_seed2.pt",
+      "final_mtt": 369.088113813676,
+      "stdout_tail": ""
+    }
+  ]
+}

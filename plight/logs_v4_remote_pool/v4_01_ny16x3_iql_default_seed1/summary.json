@@ -1,0 +1,23 @@
+{
+  "mtt": 224.8208,
+  "mth": 2807.0,
+  "mq": 0.9801,
+  "ar": 0.0,
+  "pe": 224.8208,
+  "episodes": 1,
+  "reward_final": -44.4194,
+  "delay_final": 0.0457,
+  "status": "ok",
+  "agent": "dqn",
+  "dataset": "ny16x3",
+  "method": "iql",
+  "tag": "default",
+  "seed": 1,
+  "episodes_requested": 80,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 9724.803,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

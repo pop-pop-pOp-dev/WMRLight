@@ -1,0 +1,23 @@
+{
+  "mtt": 526.3736,
+  "mth": 7172.0,
+  "mq": 57.25,
+  "ar": 0.0,
+  "pe": 526.3736,
+  "episodes": 1,
+  "reward_final": -57.1889,
+  "delay_final": 0.3627,
+  "status": "ok",
+  "agent": "mplight",
+  "dataset": "jn3",
+  "method": "mplight",
+  "tag": "default",
+  "seed": 1,
+  "episodes_requested": 100,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 2389.785,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

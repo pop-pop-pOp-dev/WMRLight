@@ -1,0 +1,23 @@
+{
+  "mtt": 792.846,
+  "mth": 2116.0,
+  "mq": 9.9331,
+  "ar": 0.0,
+  "pe": 792.846,
+  "episodes": 1,
+  "reward_final": -134.2636,
+  "delay_final": 0.1119,
+  "status": "ok",
+  "agent": "presslight",
+  "dataset": "ny16x3",
+  "method": "presslight",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 80,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 5591.816,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

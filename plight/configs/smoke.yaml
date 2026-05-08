@@ -1,0 +1,35 @@
+seed: 0
+device: cuda
+
+env:
+  action_interval: 10
+  episode_seconds: 120
+  cityflow_threads: 2
+  min_action_time: 10
+
+train:
+  episodes: 1
+  gamma: 0.99
+  batch_size: 4
+  replay_size: 100
+  warmup_size: 8
+  target_update_steps: 5
+  lr: 0.001
+  epsilon_start: 0.5
+  epsilon_end: 0.1
+  epsilon_decay_episodes: 1
+  max_grad_norm: 5.0
+  train_every: 1
+
+model:
+  hidden_dim: 64
+  attn_heads: 4
+  model_mode: EDQ
+
+transfer:
+  similarity_window_steps: 2
+  lambda_decay: 0.95
+  random_action_prob: 0.05
+
+log:
+  save_every_episode: 1

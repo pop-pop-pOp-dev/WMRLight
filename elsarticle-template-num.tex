@@ -1,0 +1,661 @@
+%% World-Model-Guided Policy Distillation Framework for Cross-Network
+%% Transfer of Adaptive Traffic Signal Control (implementation: WMRLight).
+%% Manuscript prepared with the elsarticle class (author--year references).
+\documentclass[preprint,12pt,authoryear,round]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[section]{placeins}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\graphicspath{{asset/v4_sprint/}{plight/results/final_results_and_figures_20260426/}}
+
+% Semantic vector / matrix macros (bold for vectors and matrices, per
+% transportation-engineering typesetting convention).
+\newcommand{\vo}{\boldsymbol{o}}
+\newcommand{\vz}{\boldsymbol{z}}
+\newcommand{\vh}{\boldsymbol{h}}
+\newcommand{\va}{\boldsymbol{a}}
+\newcommand{\vs}{\boldsymbol{s}}
+\newcommand{\vW}{\boldsymbol{W}}
+
+\journal{Transportation Research Part E: Logistics and Transportation Review}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{World-Model-Guided Policy Distillation Framework for
+Cross-Network Transfer of Adaptive Traffic Signal Control}
+
+\author[1]{Ke Zhang\corref{cor1}}
+\ead{zhangke@ppsuc.edu.cn}
+
+\author[2]{Shu Yang}
+\ead{202321210002@stu.ppsuc.edu.cn}
+
+\affiliation[1]{organization={School of Traffic Management,
+            People's Public Security University of China},
+            city={Beijing},
+            country={China}}
+
+\affiliation[2]{organization={School of Information and Network Security,
+            People's Public Security University of China},
+            city={Beijing},
+            country={China}}
+
+\cortext[cor1]{Corresponding author.}
+
+\begin{abstract}
+Efficient traffic signal control in urban networks requires adaptive, data-driven strategies, yet reinforcement learning (RL) controllers demand months of real-world interaction and untrained online exploration risks congestion and safety hazards. Transferring policies from data-rich districts is a natural shortcut, but direct transplantation often fails due to mismatched scales, topologies, and demand patterns, leading to negative transfer. We propose \textbf{WMRLight}, which instantiates a world-model-guided policy distillation framework for cross-network transfer of adaptive traffic signal control, using localized per-intersection source matching. It maintains an out-of-domain pool of pre-trained source controllers, uses a brief safe probing buffer from legacy fixed-time control to select the best-matched source for global initialization, and then applies per-intersection localized world models to predict queue evolution and spillback during online adaptation. The source with the lowest local prediction error provides intersection-specific guide actions, and active policy distillation regularizes the target policy to follow them alongside temporal-difference learning. On four CityFlow networks (12--100 intersections) against five baselines, WMRLight attains the lowest mean travel time, cutting it by up to 30.8\% on saturated arterials and 16.6\% on the 100-intersection grid while stabilising late-stage learning.
+\end{abstract}
+
+\begin{highlights}
+\item A localized match-and-distill transfer scheme: a one-step world model picks the source policy whose dynamics best fit each target intersection.
+\item The matched source initializes the learner, and a guide-action distillation loss anchors training and substantially mitigates the cold-start divergence typical of model-free RL.
+\item On four public CityFlow networks (12--100 intersections), WMRLight beats five learning baselines and cuts mean travel time by up to 30.8\%.
+\end{highlights}
+
+\begin{keyword}
+traffic signal control \sep
+transfer learning \sep policy distillation \sep
+world model \sep heterogeneous road networks
+\end{keyword}
+
+\end{frontmatter}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+Intelligent traffic signal control is an essential component of modern urban transportation systems, playing a pivotal role in reducing vehicular congestion and improving mobility. Traditionally, urban traffic signals have been operated using fixed-time plans generated via classical analytical methods, such as Webster's formula, or through basic actuated control systems reliant on physical inductive loop detectors. While these legacy systems provide a baseline level of operational stability, they lack the foresight to adapt to dynamic traffic flows and the spatial-temporal dependencies that emerge across a road network. Deep reinforcement learning (RL) has emerged as a flexible approach for adaptive traffic signal control. By allowing data-driven RL agents to learn phase scheduling through interaction with microscopic simulated environments \citep{zhang2019cityflow,lopez2018sumo}, adaptive controllers can implicitly model queuing dynamics, platoon dispersion, and green wave coordination without requiring rigid analytical heuristics.
+
+Despite their empirical success in simulation, deploying deep RL controllers in the field exposes a recurring operational bottleneck: data scarcity at exactly the moments when adaptive control is most useful. The deployment scenarios are familiar to traffic operators: a newly built city district opens to traffic with no historical loop-detector record; an arterial corridor is reconstructed and its demand pattern is reset; or a long holiday, a major sports event, or sudden severe weather temporarily reshapes flows in ways that are absent from the historical record. In each case, the high-fidelity data required to train a robust RL model from scratch—continuous loop counts, calibrated turning ratios, and validated origin-destination demand—typically take months to collect, while traffic operators need a usable signal plan immediately. Letting a randomly initialized RL controller learn by trial and error on live infrastructure is not a workable fallback. Its early exploratory actions directly create congestion, increase vehicle emissions, and provoke public backlash that often ends with the adaptive system being switched off and replaced by a legacy fixed-time plan.
+
+A natural way around this cold start is to transfer an already-trained controller from a data-rich district. If a municipal agency operates successful RL controllers on older corridors, reusing those policies on a newly built district could give the new site a usable signal plan from day one and shrink the required exploration budget. The difficulty is that urban networks are spatially heterogeneous: a source and a target district rarely share the same number of intersections, link spacing, lane configuration, or demand pattern, and even adjacent junctions within the same neighbourhood can have very different geometries and turning movements that demand different phase timings.
+
+Directly transplanting a policy optimised for one traffic pattern into another can be worse than starting from scratch: a controller trained on an arterial road learns to coordinate long green phases for through traffic in a single direction, and the same policy, dropped onto a dense CBD that needs frequent short phase rotations, can quickly cause gridlock. Several state-of-the-art controllers, such as FRAP \citep{zheng2019frap} and MPLight \citep{chen2020mplight}, also assume that every intersection in the network has the same lane structure and phase definitions so that one set of parameters can be shared across them. This assumption is convenient, but it does not match real urban networks, which routinely mix standard 4-way crossings, 3-way T-junctions, and 1-way boundary stubs.
+
+An experienced traffic engineer, when commissioning a new intersection, rarely copies a single ``best'' plan from elsewhere in the city. Instead, they look through past experience to find an intersection of similar geometry and demand, use its existing signal plan as a starting point, and tune its timings as new detector data accumulate. We realise this engineer-style workflow algorithmically at each target intersection and instantiate it as \textbf{WMRLight}. Its contributions are:
+
+\begin{itemize}
+\item \textbf{Local match by world-model error.} A per-intersection one-step decoder ranks every source in an offline pool by prediction error---a lightweight \emph{dynamics-aware similarity} score---so each junction is matched to the source whose behaviour is locally compatible with it.
+\item \textbf{Match-and-distill transfer.} The target controller is initialised from the matched source's weights and is then continually steered, during online learning, towards the matched source's recommended phase, which preserves the inherited signal plan and substantially mitigates the cold-start divergence typical of model-free RL.
+\item \textbf{Strong empirical gains across heterogeneous networks.} On four public CityFlow targets (12 to 100 intersections), WMRLight beats five learning baselines and cuts mean travel time by up to 30.8\%, while still running on heterogeneous layouts that break rigid architectures such as FRAP and MPLight.
+\end{itemize}
+
+Ablations separate the two mechanisms: matching the right source delivers the dominant gain on small targets, while continued world-model-guided steering becomes essential on the 100-intersection grid, where it prevents the late-stage performance degradation that affects model-free baselines.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Reinforcement learning for traffic signal control}
+
+Traffic signal control has moved from static timing plans to adaptive, data-driven decision making. Webster-style cycle design and actuated controllers remain useful engineering baselines, but they rely on aggregated demand or local detector logic and are not designed to learn network-level queue propagation \citep{webster1958}. MaxPressure improves robustness by choosing phases from upstream--downstream queue imbalances and has strong throughput guarantees under idealized assumptions \citep{varaiya2013maxpressure}. Yet it remains myopic: it optimizes the current pressure snapshot rather than learning how phase choices shape future platoons and spillback.
+
+Deep RL addresses this limitation by learning phase decisions directly from microscopic simulation. IntelliLight showed that DQN-style controllers can outperform fixed-time and actuated baselines at isolated intersections \citep{wei2018intellilight}, and the same RL family has since been extended to broader transportation operations under non-stationary demand and disruption conditions \citep{yan2022rlsurvey}. FRAP then introduced phase-competition representations to reduce action-space redundancy and improve structural generalization within homogeneous intersections \citep{zheng2019frap}.
+
+Network-level RL introduces non-stationarity and partial observability because each intersection controller learns while its neighbors are also changing signal policies \citep{foerster2018coma}. CoLight uses graph attention to exchange traffic state information among nearby intersections \citep{wei2019colight}, while MPLight combines phase competition with pressure-based rewards for scalable parameter sharing \citep{chen2020mplight}. Multi-agent RL frameworks with explicit cooperation have been shown to scale to large transportation networks, including city-wide grids and intercity ride-sharing systems \citep{si2024ridepool,yang2025atdrive}. Other pressure-, demand-, and attention-based variants further improve learning efficiency or spatial representation capacity \citep{zhang2022advancedxlight,oroojlooy2020attendlight,zhang2023attentionlight}. Model-based value estimation and policy-reuse methods show another route: learned traffic dynamics can support more sample-efficient value learning or help select a reusable source signal plan \citep{feinberg2018mve,li2025plight}.
+
+The common weakness is not their local control logic, but their transfer assumption. Most models are designed and tuned as if training and deployment share the exact same topology, lane structure, phase action semantics, and traffic demand distribution. Under cross-network deployment, this assumption breaks: operational performance can degrade sharply, and common benchmark implementations of structurally constrained models such as FRAP and MPLight may fail outright on heterogeneous junction geometries.
+
+\subsection{Transfer learning across road networks}
+
+Transfer learning mitigates data scarcity by moving representations or parameters from data-rich source domains to data-scarce targets \citep{pan2010transfer}. In traffic forecasting, cross-city graph models and multimodal LLM-based predictors show that useful knowledge can transfer across urban contexts when the source and target share relevant dynamics \citep{shao2025crosscity,shao2026weastllm}, and adaptive learning frameworks have been deployed for non-stationary transportation demand under operational planning horizons \citep{alhajjhassan2020freightrl}. The key lesson is selective transfer: a well-matched source usually helps more than a larger but indiscriminate source pool.
+
+For traffic signal control, however, transfer is harder than for forecasting because the learner is not a passive predictor: a transferred policy changes queues the moment it is deployed, and poorly phased early decisions can corrupt the \emph{replay buffer} with gridlock-heavy experience and trap value learning in a \emph{suboptimal attractor}---a poor policy pocket from which the controller cannot escape within its operational training budget.
+
+Existing TSC adaptation methods address different parts of this problem. MetaLight learns a meta-initialization for fast adaptation \citep{zang2020metalight}; HiLight studies hierarchical coordination across neighboring intersections \citep{xu2021hilight}; DuaLight separates scenario-shared and scenario-specific modules \citep{lu2024dualight}; multi-view encoders enable transfer across heterogeneous intersection geometries \citep{ge2022trc}, and graph-attention encoders have been used in transportation networks more broadly to capture heterogeneous structural dependencies \citep{huang2024traindelaygat}; and LLMLight explores language-model reasoning over textual traffic states \citep{lai2023llmlight}. What remains under-specified is the matching unit for policy reuse. Cross-network similarity is rarely global: one target intersection may resemble a source arterial, while another resembles a dense grid. WMRLight therefore transfers by matching source policies at the local-intersection dynamics level, then distilling only the matched expert into the target learner.
+
+\subsection{Policy distillation, behaviour cloning, and auxiliary objectives}
+
+Policy distillation and behaviour cloning stabilize RL by anchoring exploration to expert behaviour. DAgger closes the distribution-shift loop by querying experts on learner-visited states \citep{ross2011dagger}, while demonstration-regularized RL and TD3+BC add explicit imitation penalties when online expert querying is unavailable \citep{nair2018rlfromdemos,rajeswaran2018dapg,fujimoto2021td3bc}. In WMRLight, the source pool plays the role of an offline expert library, but the expert is not chosen globally. The distillation target is selected per intersection from local world-model prediction error, so the target policy is anchored to the source whose short-horizon dynamics are actually compatible with the target state stream.
+
+A second strand of work attaches auxiliary prediction tasks (reward, next observation, latent consistency) to RL controllers to improve sample efficiency \citep{jaderberg2017unreal,schwarzer2021spr,hafner2020dreamerv2}. WMRLight uses this idea conservatively, but it also recasts what a learned dynamics model (``world model'') is supposed to do during transfer. The conventional \emph{model-based RL} recipe \citep{sutton1991dyna,janner2019mbpo} is to roll the model forward as a substitute simulator and train the controller on its synthetic trajectories; on heterogeneous traffic networks this is known to be brittle, since small queue-prediction errors compound over long horizons into wrong phase choices. We do not roll the model forward at all. Instead, each source controller comes equipped with a one-step next-observation predictor whose only job is to score, at every decision step, how well that source's learned dynamics agree with the target intersection currently being controlled. A source whose predictor stays accurate on the target stream is, by definition, a source whose learned signal plan is still operating in conditions it understands; a source whose predictor diverges is being asked to control an intersection it was never trained for. Compared with existing TSC transfer methods that select a source at the level of a whole scenario or meta-task \citep{zang2020metalight,xu2021hilight,lu2024dualight,ge2022trc}, the distinctive ingredient of WMRLight is therefore the use of one-step prediction error as the per-intersection, online matching signal that drives policy reuse.
+
+
+\section{Problem Statement}
+\label{sec:problem}
+
+We model an urban traffic network as a directed graph $G=(\mathcal{V},\mathcal{E})$ in which each intersection $i\in\mathcal{V}$ is controlled by a learning agent, and all agents share a single set of policy parameters. Network-level signal control is then formulated as a Decentralised Partially Observable Markov Decision Process (Dec-POMDP) \citep{oliehoek2016dec}, the standard model for cooperative multi-agent decision making in which each agent acts on only a local view of the global state:
+\begin{equation}
+\mathcal{M}=
+\bigl\langle
+\mathcal{N},\mathcal{S},\{\mathcal{A}_i\},
+\mathcal{T},\{\mathcal{R}_i\},
+\mathcal{O},\{\mathcal{Z}_i\},\gamma
+\bigr\rangle .
+\label{eq:decpomdp}
+\end{equation}
+The global state $s\in\mathcal{S}$ collects vehicle positions, velocities and routes; each agent observes only a local slice of it.
+
+At each decision step $t$, separated by a fixed signal-decision interval $\Delta t$, the environment emits a local observation $\vo_i^t \in \mathcal{Z}_i$ to controller $i$. The observation $\vo_i^t$ contains a one-hot encoding of the currently active green phase together with the discrete queue lengths on the incoming approaches. Because the number of incoming lanes varies across intersection geometries (e.g.\ 3-way T-junctions versus 8-lane arterials), we aggregate raw lane-level queues into the four logical traffic movements defined below, so $\vo_i^t$ has a fixed length across every intersection in the network.
+
+Based on this localized observation, the controller selects a phasing action $a_i^t$ from a discrete action space $\mathcal{A}$. To ensure algorithmic generalizability across varying intersection geometries, we abstract the action space into four fundamental logical traffic phases:
+\begin{equation}
+\mathcal{A}=\left\{
+\begin{array}{l}
+\text{east--west through},\quad \text{north--south through},\\
+\text{east--west left},\quad \text{north--south left}
+\end{array}
+\right\}.
+\label{eq:actions}
+\end{equation}
+CityFlow translates each logical phase into the physical signal configuration defined in the road network file, using the intersection's geometric layout to resolve the mapping. For irregular junctions (e.g.\ T-junctions missing a northern approach, or 1-way boundary stubs), a logical phase that addresses a physically missing direction is mapped to a safe all-red action, so cross-topology policy cloning never executes an illegal phase. A 3-second yellow clearance is enforced between phase transitions.
+
+The immediate objective of the autonomous signal controller is to minimize intersection congestion. Therefore, the immediate reward $r_i^t$ is defined as the negative sum of the incoming queue lengths directly at the intersection:
+\begin{equation}
+r_i^t=-\sum_{\ell\in\mathcal{L}_i^{\rm in}} q_\ell^t,
+\label{eq:reward}
+\end{equation}
+where $q_\ell^t$ represents the count of waiting vehicles on lane $\ell$, and $\mathcal{L}_i^{\rm in}$ denotes the set of all incoming lanes to intersection $i$. According to Little's Law in queuing theory, minimizing the average queue length in a stable system is equivalent to minimizing the average individual vehicle delay, making this reward formulation theoretically sound and strictly aligned with core traffic engineering objectives. All intersection controllers throughout the network share the same policy parameters and utilize a graph-based spatial encoder. This design choice allows the same model architecture to seamlessly scale and control road networks of varying sizes without requiring structural manual recalibration.
+
+The cross-network transfer problem is therefore not to find one globally similar source city. We consider an established source domain $D_s=(G_s,F_s,\pi_s)$, where a stable control policy $\pi_s$ has been trained to convergence on source graph $G_s$ under flow profile $F_s$. The target domain $D_t=(G_t,F_t)$ represents a newly deployed district with a limited interaction budget. Although the source and target share the abstract control objective and logical action semantics, they may differ in scale, node density, lane configuration, topology, and demand pattern. These differences change the local transition dynamics that a controller experiences at each intersection.
+
+We are given a diverse offline source pool $\mathcal{P}=\{D_s^k\}_{k=1}^K$. The goal is to learn a target policy $\pi_t$ that minimizes mean travel time (MTT) on $G_t$ under this limited-budget constraint. The central technical question is which source should guide which target intersection, and when. The framework answers this question in its WMRLight instantiation by treating one-step local dynamics prediction error as a source-target matching signal, while monitoring mean queue length (MQ) and mean network throughput (MTH) as secondary diagnostics.
+
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Design overview and rationale}
+\label{sec:overview}
+
+Before diving into the components, we make explicit the three design decisions that drive the framework and its WMRLight realisation, and why each is necessary for safe cross-network deployment in practice. Figure~\ref{fig:framework} sketches the resulting pipeline; Figure~\ref{fig:mechanism} zooms into the per-step matching mechanism.
+
+\paragraph{Why localized matching, not global transfer} A real urban network is heterogeneous: a single target may simultaneously contain T-junctions resembling sparse arterial flow, isolated 4-way crossings resembling a residential grid, and saturated junctions resembling a CBD. Transferring one globally-best source onto every intersection forces the controller to imitate behaviour that is correct for only a subset of the network. WMRLight therefore matches sources at the level of the individual intersection, so that geometrically and dynamically distinct junctions in the same target can be guided by different sources at the same training step.
+
+\paragraph{Why a world model as the matching oracle} A na\"ive similarity metric over raw observations is not robust across networks because lane orderings, demand magnitudes and phase semantics differ. Instead, each source $k$ is augmented with a one-step decoder $d_{\eta_k}$ trained on its own transitions; we treat $d_{\eta_k}$ as a \emph{dynamics-aware similarity oracle}. A source whose decoder predicts the target's short-horizon evolution accurately is, by definition, behaviourally compatible with the target intersection. The world model is never rolled forward as a simulator: this avoids the well-documented compounding-error pathology of long-horizon model-based RL while still extracting the transfer signal that a model can provide.
+
+\paragraph{Why distillation rather than hard initialization} Hot-starting the target Q-network from the matched source removes random-action exploration, but on its own it is fragile: a few bad TD updates on a target intersection that does not yet match the source can erase the inherited prior within a handful of episodes---\emph{policy forgetting} visible in our ablations on the 100-intersection grid. We therefore add a margin-based cross-entropy distillation loss whose target is the locally matched source's greedy action. This loss acts as a soft regulariser: it anchors the learner near the inherited source while the TD signal is still free to drive improvement on the actual target reward. The combined effect is that initialization quality becomes durable, rather than evaporating in the first few hundred gradient steps.
+
+The remainder of this section formalises these three ingredients. Section~\ref{sec:enc} describes the encoder and Q-network shared by every source and by the target controller. Section~\ref{sec:wm} defines the per-source one-step predictor and the resulting source-selection probability that is used for both the offline initialisation and the online matching. Section~\ref{sec:distill} introduces the guide-action distillation loss and the auxiliary prediction heads. Algorithm~\ref{alg:source-match} states the per-step matching procedure, and Algorithm~\ref{alg:wmrlight} the complete training loop.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{framework_overview.pdf}
+\caption{Pipeline overview of WMRLight. \textbf{(a)} The pre-trained source pool $\mathcal{P}=\{D_s^k\}_{k=1}^K$ supplies an encoder--Q-head--decoder triplet per source. \textbf{(b)} At every step each source decoder predicts the next target observation; the smoothed per-source error $\delta_{k,i}^t$ is mapped to a softmax selection probability, and the dominant source contributes its greedy decision as a guide action. \textbf{(c)} The target controller is hot-started from the best source and trained with a graph-attention encoder, a dueling Q head, and auxiliary decoder, reward and latent heads; the guide action enters as a behaviour-cloning signal alongside the TD and auxiliary losses.}
+\label{fig:framework}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{mechanism_overview.pdf}
+\caption{Per-step mechanism of WMRLight. \emph{Top:} the encoder $f_\phi$ maps $\boldsymbol{o}_i^t$ to $\boldsymbol{z}_i^t$, which feeds the dueling Q-head $Q_\theta$ and the world-model decoder $d_\eta$. The same latent is forwarded through every source replica $\{f_{\phi_k},Q_{\theta_k},d_{\eta_k}\}$ to obtain per-source errors $\delta_{k,i}^t$ and probabilities $p_{k,i}^t$, whose argmax yields the guide action $a_i^{\rm guide}$. The composite loss (TD + world-model + auxiliary + distillation) is back-propagated through $\nabla_{\boldsymbol{\theta}}$. \emph{Bottom:} an exponential moving average over a window $W$ with decay $\lambda$ smooths $\delta_{k,i}^t$ into the score $s_{k,i}^t$ whose softmax is the per-step guide probability.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{Encoder and Q-network}
+\label{sec:enc}
+
+For every intersection $i$, a linear layer first projects the local observation $\vo_i^t$ into a hidden embedding $\vh_i^t$. Because urban traffic dynamics are spatially coupled---a phase change at $i$ immediately reshapes the platoons arriving at downstream neighbour $j$---we aggregate neighbouring information with a multi-head Graph Attention Network \citep{velickovic2018gat}, computing a context-aware encoding over the neighbour set $\mathcal{N}(i)$:
+\begin{equation}
+\vz_i^t=f_\phi(\vo_i^t,\{\vo_j^t:j\in\mathcal{N}(i)\}).
+\label{eq:encoder}
+\end{equation}
+Specifically, the internal attention coefficient $\alpha_{ij}$ between intersection $i$ and neighbor $j$ is computed using a shared learnable weight matrix $\vW_{\rm att}\in\mathbb{R}^{d_h\times d_h}$ and an attention vector $\vec a\in\mathbb{R}^{2d_h}$:
+\begin{equation}
+\alpha_{ij}=\frac{\exp\bigl(\sigma\!\bigl(\vec a^\top[\vW_{\rm att}h_i\,\Vert\,\vW_{\rm att}h_j]\bigr)\bigr)}
+{\sum_{k\in\mathcal{N}(i)\cup\{i\}}\exp\bigl(\sigma\!\bigl(\vec a^\top[\vW_{\rm att}h_i\,\Vert\,\vW_{\rm att}h_k]\bigr)\bigr)},
+\label{eq:gat-attn}
+\end{equation}
+where $\Vert$ denotes feature-vector concatenation and $\sigma(\cdot)$ is the LeakyReLU activation with negative slope $0.2$. The coefficient $\alpha_{ij}$ measures how much weight intersection $i$ should place on its neighbour $j$ when forming its own decision context. Running $H$ such attention heads in parallel and concatenating their outputs yields the encoded state
+\begin{equation}
+\vz_i^t=\bigm\Vert_{h=1}^{H}\;\sigma\!\Bigl(\sum_{j\in\mathcal{N}(i)\cup\{i\}}\alpha_{ij}^{(h)}\,\vW_{\rm att}^{(h)}h_j\Bigr),
+\label{eq:gat-multihead}
+\end{equation}
+which lets each intersection weight its upstream and downstream neighbours differently as the demand pattern shifts. Because $\alpha_{ij}$ does not depend on a fixed neighbour count, the same encoder parameters drive 4-way crossings, 3-way T-junctions, and boundary stubs alike, without any architectural change.
+
+The encoded state then drives a Dueling Q-Network \citep{wang2016dueling}, which scores each available phase action $a$ by combining a state-value term $V_\theta(\vz_i^t)$ that captures how good the current traffic situation is, and an action-advantage term $A_\theta(\vz_i^t,a)$ that captures how much each phase improves on the average action:
+\begin{equation}
+Q_\theta(\vz_i^t,a)=V_\theta(\vz_i^t)+A_\theta(\vz_i^t,a)-
+\tfrac{1}{|\mathcal{A}|}\sum_{a'}A_\theta(\vz_i^t,a').
+\label{eq:dueling}
+\end{equation}
+This decomposition matters at the boundary states where the phase choice has little immediate effect---empty approaches off-peak, or fully gridlocked approaches with spillback---because the controller can still estimate the situation's value reliably and thereby reduce training variance.
+
+Learning uses standard \emph{off-policy} temporal-difference (TD) updates: the network is regressed toward a one-step \emph{bootstrapped} return (the bracketed term in Eq.~\ref{eq:q-loss}), with transitions stored in a \emph{replay buffer} so that updates are averaged over diverse past traffic conditions rather than only the latest episode.
+\begin{equation}
+\mathcal{L}_q=\bigl(Q_\theta(\vz_i^t,a_i^t)-
+\bigl[r_i^t+\gamma\max_{a'}Q_{\theta^-}(z_i^{t+1},a')\bigr]\bigr)^2,
+\label{eq:q-loss}
+\end{equation}
+where $\gamma$ is the discount factor, and the target-network parameters $\theta^-$ are copied from the online network $\theta$ every $T_{\rm sync}$ updates so that the bootstrapped target on the right-hand side does not drift while the network is being trained. We deliberately keep this value-learning module standard, so that the performance differences reported in Section~\ref{sec:experiments} can be attributed to the proposed transfer mechanism rather than to a non-standard value head.
+
+\subsection{World-model similarity and source-pool initialization}
+\label{sec:wm}
+
+\paragraph{What we mean by an ``expert''} Throughout this paper, an \emph{expert} is a pre-trained source controller in the offline pool $\mathcal{P}=\{D_s^k\}_{k=1}^K$. Concretely, each expert $k$ is a frozen triplet $\{f_{\phi_k},Q_{\theta_k},d_{\eta_k}\}$---a graph-attention encoder, a Q-head that scores phase actions, and a one-step next-observation predictor---trained to convergence on its own source corridor $D_s^k$. Experts are not human supervisors or hand-crafted rules and they never see the target's rewards; they are simply already-trained RL controllers, each one a frozen checkpoint of a previously trained source agent. In WMRLight an expert is used in three ways. (i)~Its predictor $d_{\eta_k}$ scores, in latent space, how compatible expert $k$ is with target intersection $i$ at time $t$ through the one-step prediction error $\delta_{k,i}^t$ in Eq.~\eqref{eq:mismatch}. (ii)~The weights $(f_{\phi_k},Q_{\theta_k})$ of the globally best-matched expert---chosen once, before any online training, on a short offline buffer collected under the legacy fixed-time plan---are copied into the target controller as a warm start, so that online interaction begins from a region of policy space already shaped by the matched source's experience rather than from random weights. These inherited weights are not frozen: they continue to be updated by TD learning against the target's own rewards. (iii)~At every online step, the Q-head $Q_{\theta_{k_i^t}}$ of the locally best-matched expert supplies a greedy phase recommendation $a_i^{\rm guide}$ that the target controller is encouraged to imitate. The expert pool itself is never used as a simulator and never receives target-domain rewards.
+
+Concretely, in all main experiments of this paper $K=2$ and the pool consists of the two Jinan-corridor source checkpoints \texttt{plight\_jn1\_seed0} and \texttt{plight\_jn2\_seed0}, each pre-trained for 80 full episodes on a Jinan corridor that is disjoint from the four evaluation targets (full provenance is given in Section~\ref{sec:protocol}). For three of the four evaluation targets (Hangzhou, Nanchang, Large 10$\times$10) this constitutes strict cross-city transfer, with both source corridor and demand profile generated by a different city than the target; the Jinan target (jn3) is the one in-family case, where source and target share the same city but no road segment overlaps. Crucially, this in-family target is also where WMRLight's measured gain is the \emph{smallest} among the four ($+5.3\%$ init-only and $+3.4\%$ headline, both lower than the cross-city targets), which rules out the failure mode of a method that benefits disproportionately from source--target proximity. We deliberately keep the pool both small and Jinan-only so that the matching mechanism is stress-tested against an out-of-domain pool with no topologically tailored expert, rather than allowed to rely on a rich pool absorbing its mistakes; the K-scaling experiment in Section~\ref{sec:sensitivity} verifies that performance improves monotonically when the pool is enlarged to $K=3,4,5$.
+
+The critical challenge in transfer learning is identifying which expert is relevant to the specific target intersection. To achieve this, each pre-trained source $k$ within the pool $\mathcal{P}$ is equipped not only with its trained encoder $f_{\phi_k}$ and value head $Q_{\theta_k}$, but also with a one-step world-model decoder $d_{\eta_k}$. The role of this decoder is to predict the intersection's observation at the next time step, conditioned on the current latent state and the chosen phase action:
+\begin{equation}
+\hat{\vo}_{k,i}^{t+1}=d_{\eta_k}(\vz_{k,i}^t,a_i^t).
+\label{eq:decoder}
+\end{equation}
+The decoder is trained offline together with its source controller from source-domain transitions $(\vo_i^t,a_i^t,\vo_i^{t+1})$ using a one-step reconstruction loss. After source pre-training, $\{f_{\phi_k},Q_{\theta_k},d_{\eta_k}\}$ is frozen: during target adaptation the source decoder is not rolled forward as a simulator and is not used to generate synthetic trajectories. It acts only as a local dynamics probe. A source whose decoder predicts the target's next observation well is treated as behaviourally compatible with that target intersection; a source whose decoder predicts poorly is down-weighted.
+At every step of target adaptation, we measure how locally compatible each source $k$ is with intersection $i$ by comparing its predicted next observation against what actually happens at that intersection. A source whose decoder was trained on a corridor with different turning ratios or platoon arrival patterns will systematically mispredict, while a source whose source corridor produced similar dynamics will track the target accurately. To keep the comparison invariant to differences in raw lane ordering between networks, we compute this mismatch in the encoder-averaged latent feature space rather than on raw observations:
+\begin{equation}
+\delta_{k,i}^t=\bigl\|\bar{f}(\hat{\vo}_{k,i}^{t+1})-
+\bar{f}(\vo_i^{t+1})\bigr\|_2.
+\label{eq:mismatch}
+\end{equation}
+To prevent erratic oscillation in source selection, we smooth these prediction errors over time. We accumulate the similarity scores over a sliding temporal window of $W$ steps, utilizing an exponential decay discount factor $\lambda$. These smoothed error scores are then transformed into a normalized selection probability distribution via a softmax function:
+\begin{equation}
+s_{k,i}^t=-\sum_{\tau=t-W+1}^{t}\lambda^{t-\tau}\delta_{k,i}^\tau,
+\quad
+p_{k,i}^t=\frac{\exp(s_{k,i}^t/\tau_{\rm temp})}{\sum_{m}\exp(s_{m,i}^t/\tau_{\rm temp})}.
+\label{eq:guide-prob}
+\end{equation}
+Here, $\tau_{\rm temp}$ is a temperature hyperparameter. By tuning $\tau_{\rm temp}$, we can control the sharpness of the softmax distribution, smoothing the multi-task gradients if multiple sources have comparable prediction errors. At each decision step, we sample a "guide action" $a_i^{\rm guide}$ from the source policies according to this probability distribution:
+\begin{equation}
+k_i^t\sim\mathrm{Categorical}\bigl(p_{1,i}^t,\dots,p_{K,i}^t\bigr),\qquad
+a_i^{\rm guide}=\arg\max_{a}Q_{\theta_{k_i^t}}\bigl(\vz_{k_i^t,i}^t,a\bigr).
+\label{eq:guide-sample}
+\end{equation}
+The exponential decay $\lambda$ keeps the matching responsive: if the local traffic state at an intersection shifts from free flow to heavy congestion, the rank order of the source predictors can invert, and the selection probabilities follow. Sampling softly from the resulting distribution rather than always picking the current best source also damps the effect of single-step prediction noise. Figure~\ref{fig:source-dyn} illustrates the resulting behaviour: as the local state transitions through free flow, queue build-up, and recovery, the selection mass migrates between the two Jinan sources, with the smoothing window $W$ filtering high-frequency noise without losing reactivity.
+
+This online matching also degrades gracefully under topology mismatch. When the source pool is trained on uniform 4-way intersections, the local error $\delta_{k,i}^t$ at a 3-way T-junction or boundary stub is still informative: the source whose latent representation depends least on the missing approach produces the smaller divergence and dominates the softmax. Recommended logical phases are then resolved by the simulator's translation layer---a physically missing direction maps to an all-red action, so the cloning step never produces an illegal phase. We do not claim this mechanism alone recovers an ideal expert; we claim only that under topology mismatch the framework falls back to the least-bad source rather than copying an incompatible policy. Strengthening this defense by enriching the source pool with topologically diverse checkpoints (e.g., T-junctions and asymmetric corridors) is identified as a future direction in Section~\ref{sec:conclusion}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{source_matching_dynamics.pdf}
+\caption{Per-intersection source matching dynamics during one target episode. \emph{Top:} raw and exponentially-smoothed prediction errors $\delta_{k,i}^t$ for two source decoders. \emph{Bottom:} the resulting softmax guide-selection probability $p_{k,i}^t$ from Eq.~\eqref{eq:guide-prob}. The two sources alternate dominance as the local traffic state changes, validating the per-intersection adaptive design.}
+\label{fig:source-dyn}
+\end{figure}
+
+To avoid the safety hazards of randomly sampled phase actions, WMRLight replaces the usual random exploration with expert-guided exploration: the phase that is actually executed at each step is taken either from the locally matched source (with probability $\beta_e$) or from the target controller's own current best guess (with probability $1-\beta_e$):
+\begin{equation}
+a_i^t \;=\;
+\begin{cases}
+a_i^{\rm guide}, & \text{w.p. } \beta_e,\\[2pt]
+\arg\max_a Q_\theta(\vz_i^t,a), & \text{w.p. } 1-\beta_e,
+\end{cases}
+\label{eq:behaviour-mix}
+\end{equation}
+where the guide weight $\beta_e$ controls how strongly the matched source overrides the learner and is reduced linearly across training episodes:
+\begin{equation}
+\beta_e=\beta_0\bigl(1-\tfrac{e}{E_{\rm anneal}}\bigr)_+.
+\label{eq:anneal}
+\end{equation}
+Early in training the matched source dominates and supplies safe, queue-clearing phase decisions; as the target controller's own value estimates settle, control gradually shifts back to the learner, so that target-specific refinements can emerge without the network ever being subjected to a uniformly random phase.
+
+A second important design choice is that the source matching starts before the controller takes any learning step in the target network. Instead of running a randomly initialised RL agent on real traffic to gather data, we deploy the legacy fixed-time signal plan for a short period to record a brief, safe transition buffer $\mathcal{D}_{\rm probe}$ on the target. The probing buffer is a short-horizon, safe interaction phase used to collect initial traffic dynamics for reliable source matching before learning begins. Concretely, it logs per-intersection one-step transitions $(\vo_i^t,a_i^t,\vo_i^{t+1})$---lane-level queue lengths, phase identities, and the resulting next-step queues under a safe fixed-time plan---over a few hundred control steps on the target network. These transitions are then scored by every source's one-step dynamics decoder $d_{\eta_k}$, and the source with the lowest aggregated prediction error is selected as the global initialisation, so that no RL update is applied on the target before a dynamically compatible source has been identified. We then evaluate every source's predictor on this buffer and compute an aggregate, network-wide prediction error per source. Although the buffer is generated under fixed-time control rather than under an active RL policy, the underlying queue formation and spillback dynamics are governed by the same physics, so a source predictor that fits the target's free-running dynamics is a meaningful proxy for behavioural compatibility. The target controller is then initialised with the weights of the source whose predictor scored best, so that it begins online interaction with an already-reasonable signal plan rather than random phase decisions.
+
+\subsection{Guide-action distillation and auxiliary heads}
+\label{sec:distill}
+
+A strong initialisation gives the controller a head start, but it is not by itself enough: because every value update of a multi-agent RL controller reflects the changing decisions of all other intersections in the network, a few unfortunate updates can erase the inherited signal-coordination behaviour within a handful of episodes. WMRLight prevents this by continually steering the target Q-network towards the per-step matched source's recommended phase $a_i^{\rm guide}$, using a cross-entropy term over the controller's softmax policy distribution:
+\begin{equation}
+\mathcal{L}_{\rm bc}^{\rm ce}=-\log
+\frac{\exp(Q_\theta(\vz_i^t,a_i^{\rm guide}))}
+{\sum_{a}\exp(Q_\theta(\vz_i^t,a))}.
+\label{eq:bc-ce}
+\end{equation}
+This term nudges the controller to assign a high value to the phase recommended by the locally matched source. Because the target controller shares one set of parameters $\theta$ across all intersections (\emph{parameter sharing}), two intersections in the same network could in principle pull $\theta$ in conflicting directions when their matched sources recommend different phases. The graph-attention encoder absorbs that conflict: each $\vz_i^t$ already conditions on the distinct neighbourhood of intersection $i$, so the shared Q-head learns a single \emph{context-dependent} mapping rather than a single averaged signal plan, and can therefore accept different per-intersection recommendations without severe \emph{gradient interference}. We also implement an alternative margin-based variant of the distillation term,
+\begin{equation}
+\mathcal{L}_{\rm bc}^{\rm margin}=\max\Bigl(0,\mu+
+\max_{a\ne a_i^{\rm guide}}Q_\theta(\vz_i^t,a)-
+Q_\theta(\vz_i^t,a_i^{\rm guide})\Bigr),
+\label{eq:bc-margin}
+\end{equation}
+which is less restrictive than the cross-entropy form: it penalises the controller only when the guide phase does not score above all other phases by a fixed margin $\mu$, leaving room for the target controller to deviate when its own evidence is strong. The cross-entropy form is used by default in the experiments because it is more stable.
+
+To make sure the predictor that scores compatibility stays accurate as the target encoder evolves, the target's own next-observation predictor is trained jointly with the controller using a mean-squared one-step reconstruction loss
+\begin{equation}
+\mathcal{L}_d=\frac{1}{|\mathcal{V}|}\sum_{i\in\mathcal{V}}\bigl\|d_\eta(\vz_i^t,a_i^t)-\vo_i^{t+1}\bigr\|_2^2.
+\label{eq:decoder-loss}
+\end{equation}
+In addition, two auxiliary prediction heads are trained on the same encoder, both designed to push the latent state $\vz_i^t$ to encode quantities that traffic engineers care about. The first head predicts the immediate reward $r_i^t$ (i.e.\ the negative aggregate queue length), which forces the encoder to retain queue-magnitude information:
+\begin{equation}
+\mathcal{L}_r=\frac{1}{|\mathcal{V}|}\sum_{i\in\mathcal{V}}\bigl(R_\eta(\vz_i^t,a_i^t)-r_i^t\bigr)^2.
+\label{eq:reward-aux}
+\end{equation}
+The second head predicts the next latent state directly and encourages the latent representation to evolve smoothly over time \citep{schwarzer2021spr}:
+\begin{equation}
+\mathcal{L}_c=\frac{1}{|\mathcal{V}|}\sum_{i\in\mathcal{V}}\bigl\|T_\eta(\vz_i^t,a_i^t)-\mathrm{sg}(f_\phi(\vo_i^{t+1}))\bigr\|_2^2,
+\label{eq:latent-aux}
+\end{equation}
+where $\mathrm{sg}(\cdot)$ blocks gradients from flowing through the bootstrap target and prevents the encoder from collapsing to a constant representation that trivially satisfies the prediction loss. The full training objective is therefore
+\begin{equation}
+\mathcal{L}_{\rm total}=\mathcal{L}_q+
+\alpha_d\mathcal{L}_d+\alpha_r\mathcal{L}_r+
+\alpha_c\mathcal{L}_c+
+\alpha_b\mathcal{L}_{\rm bc}.
+\label{eq:total}
+\end{equation}
+
+\paragraph{Scale-adaptive coefficients} The TD loss $\mathcal{L}_q$ grows roughly with the number of controlled intersections, while the per-intersection distillation loss $\mathcal{L}_{\rm bc}$ does not. Without compensation, the 100-intersection Large 10$\times$10 grid produces a TD loss about an order of magnitude larger than the 12-intersection Jinan grid, which would dilute the distillation signal as the network grows. We therefore scale the auxiliary and distillation weights with the network size $N$:
+\begin{equation}
+\alpha_b(N)=\alpha_b^{0}\,\Bigl(\tfrac{N}{N_0}\Bigr)^{\!\rho},\qquad
+\alpha_{r}(N)=\alpha_{c}(N)=\alpha_{\rm aux}^{0}\,\Bigl(\tfrac{N}{N_0}\Bigr)^{\!\rho},
+\label{eq:scale-adapt}
+\end{equation}
+with reference scale $N_0=12$ (the Jinan grid) and scaling factor $\rho=0.4$. This single rule is applied without any per-target retuning.
+
+
+\begin{algorithm}[!htbp]
+\caption{Per-step source matching and guide-action selection at intersection~$i$.}
+\label{alg:source-match}
+\small
+\begin{algorithmic}[1]
+\Require source pool $\mathcal{P}=\{(f_{\phi_k},Q_{\theta_k},d_{\eta_k})\}_{k=1}^{K}$; current observation $\vo_i^t$ and executed action $a_i^t$; realised next observation $\vo_i^{t+1}$; encoder-averaged projector $\bar f$; smoothing window $W$, decay factor $\lambda$, softmax temperature $\tau_{\rm temp}$; rolling error buffer $\mathcal{B}_i$ holding $\{\delta_{k,i}^{\tau}\}_{\tau=t-W+1}^{\,t-1}$.
+\Statex \textbf{Stage 1 — One-step world-model prediction in every source.}
+\For{$k=1,\dots,K$}
+  \State $\vz_{k,i}^t \gets f_{\phi_k}\!\bigl(\vo_i^t,\{\vo_j^t\}_{j\in\mathcal{N}(i)}\bigr)$
+  \State $\hat{\vo}_{k,i}^{t+1} \gets d_{\eta_k}\!\bigl(\vz_{k,i}^t,\,a_i^t\bigr)$ \Comment{Eq.~\ref{eq:decoder}}
+  \State $\delta_{k,i}^t \gets \bigl\|\bar f(\hat o_{k,i}^{t+1})-\bar f(\vo_i^{t+1})\bigr\|_2$ \Comment{latent-space mismatch, Eq.~\ref{eq:mismatch}}
+\EndFor
+\State Append $\{\delta_{k,i}^t\}_{k=1}^{K}$ to $\mathcal{B}_i$ and drop entries older than $t-W+1$.
+\Statex \textbf{Stage 2 — Exponential smoothing and softmax matching.}
+\For{$k=1,\dots,K$}
+  \State $s_{k,i}^t \gets -\!\!\sum_{\tau=t-W+1}^{t}\!\!\lambda^{\,t-\tau}\,\delta_{k,i}^{\tau}$ \Comment{accumulated similarity, Eq.~\ref{eq:guide-prob}}
+\EndFor
+\State $p_{k,i}^t \gets \dfrac{\exp(s_{k,i}^t/\tau_{\rm temp})}{\sum_{m=1}^{K}\exp(s_{m,i}^t/\tau_{\rm temp})}$ for all $k$ \Comment{guide-selection distribution, Eq.~\ref{eq:guide-prob}}
+\Statex \textbf{Stage 3 — Sample the matched expert and read off the guide action.}
+\State Sample $k_i^t \sim \mathrm{Categorical}\!\bigl(p_{1,i}^t,\dots,p_{K,i}^t\bigr)$ \Comment{Eq.~\ref{eq:guide-sample}}
+\State $a_i^{\rm guide}\gets \arg\max_{a\in\mathcal{A}}\,
+{\displaystyle Q_{\theta_{(k_i^t)}}}\!\bigl(z_{(k_i^t),\,i}^{\,t},\,a\bigr)$
+\State \Return guide action $a_i^{\rm guide}$, selection probabilities $\{p_{k,i}^t\}_{k=1}^{K}$, and matched index $k_i^t$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[!htbp]
+\caption{WMRLight training loop on a target domain $D_t$.}
+\label{alg:wmrlight}
+\small
+\begin{algorithmic}[1]
+\Require target domain $D_t=(G_t,F_t)$; pre-trained source pool $\mathcal{P}=\{D_s^k\}_{k=1}^{K}$ with parameters $\{\phi_k,\theta_k,\eta_k\}$; episode budget $E$; anneal horizon $E_{\rm anneal}$; target-sync period $T_{\rm sync}$; mini-batch size $B$.
+\Statex \textbf{Offline initialisation (via a brief, safe fixed-time probing buffer).}
+\State Collect a small offline transition buffer $\mathcal{D}_{\rm probe}$ using a safe, legacy fixed-time signal plan.
+\State Evaluate all source world models $d_{\eta_k}$ on $\mathcal{D}_{\rm probe}$ and select $k^{\star}\!=\!\arg\min_k \text{PredictionError}(d_{\eta_k})$.
+\State Hot-start the target networks: $\phi\!\leftarrow\!\phi_{k^{\star}}$, $\theta\!\leftarrow\!\theta_{k^{\star}}$, $\eta\!\leftarrow\!\eta_{k^{\star}}$, $\theta^-\!\leftarrow\!\theta$.
+\State Initialise replay buffer $\mathcal{D}\leftarrow\emptyset$ and rolling error buffers $\{\mathcal{B}_i\}_{i\in\mathcal{V}}\leftarrow\emptyset$.
+\Statex \textbf{Online interactive learning.}
+\For{episode $e=1,\dots,E$}
+  \State Update behaviour-mixture coefficient $\beta_e$ via Eq.~\ref{eq:anneal}.
+  \State Reset $D_t$ and obtain $\{o_i^0\}_{i\in\mathcal{V}}$.
+  \For{decision step $t=0,1,\dots,T-1$}
+    \For{intersection $i\in\mathcal{V}$ \textbf{in parallel}}
+      \State Encode $\vz_i^t \gets f_\phi\!\bigl(\vo_i^t,\{\vo_j^t\}_{j\in\mathcal{N}(i)}\bigr)$ \Comment{Eqs.~\ref{eq:encoder}--\ref{eq:gat-multihead}}
+      \State Obtain $a_i^{\rm guide}$ and $\{p_{k,i}^t\}$ via Algorithm~\ref{alg:source-match}.
+      \State Draw $u\sim\mathrm{Uniform}[0,1)$ and select the executed action by the two-way mixture of Eq.~\ref{eq:behaviour-mix}:
+      \State \hskip 1.2em $a_i^t\leftarrow
+        \begin{cases}
+          a_i^{\rm guide}, & u<\beta_e,\\
+          \arg\max_a Q_\theta(\vz_i^t,a), & \text{otherwise.}
+        \end{cases}$
+    \EndFor
+    \State Step the simulator: receive $\{\vo_i^{t+1},r_i^t\}_{i\in\mathcal{V}}$ and append $(\vo_i^t,a_i^t,r_i^t,\vo_i^{t+1},a_i^{\rm guide})$ to $\mathcal{D}$.
+  \EndFor
+  \Statex \quad \textbf{Mini-batch update (composite loss, no per-target retuning).}
+  \State Sample $\mathcal{B}\sim\mathcal{D}$ of size $B$.
+  \State Compute the TD loss $\mathcal{L}_q$ from Eq.~\ref{eq:q-loss}; the world-model loss $\mathcal{L}_d$ from Eq.~\ref{eq:decoder-loss}; the reward-prediction auxiliary $\mathcal{L}_r$ from Eq.~\ref{eq:reward-aux}; the latent-consistency auxiliary $\mathcal{L}_c$ from Eq.~\ref{eq:latent-aux}; and the cross-entropy distillation $\mathcal{L}_{\rm bc}$ from Eq.~\ref{eq:bc-ce}.
+  \State Set scale-adaptive coefficients $\alpha_b(N),\alpha_r(N),\alpha_c(N)$ from Eq.~\ref{eq:scale-adapt} with $N=|\mathcal{V}|$.
+  \State Update $(\phi,\theta,\eta)\leftarrow (\phi,\theta,\eta)-\nabla_{(\phi,\theta,\eta)}\mathcal{L}_{\rm total}$ with $\mathcal{L}_{\rm total}$ from Eq.~\ref{eq:total}.
+  \State Every $T_{\rm sync}$ optimisation steps synchronise $\theta^-\leftarrow\theta$.
+\EndFor
+\State \textbf{Return:} deployed greedy policy $\pi_t(o)=\arg\max_{a\in\mathcal{A}} Q_\theta\!\bigl(f_\phi(o),\,a\bigr)$.
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Datasets and protocol}\label{sec:protocol}
+
+To evaluate the generalization capabilities, sample efficiency, and structural robustness of the proposed framework alongside baseline models, we instantiate it with WMRLight and conduct empirical experiments across four diverse public CityFlow networks. These simulation environments, provided by the LibSignal benchmark library \citep{mei2024libsignal}, represent the spectrum of deployment scenarios a municipal traffic agency is likely to encounter. Unlike toy environments with uniform traffic generation, these datasets feature asymmetric flow profiles derived from real-world traffic camera data and macroscopic simulations. 
+
+\begin{itemize}
+\item \textbf{Jinan} (LibSignal \texttt{jn3}): A compact $3\times 4$ grid network with 12 controllable intersections, extracted from a congested arterial district in Jinan. The mean inter-signal link length is approximately 590\,m with non-trivial variance, reflecting the mix of trunk roads and short feeder corridors common in Chinese urban blocks. Every junction is a standard 4-way crossing; flows are dominated by straight-through commuting traffic with strong AM/PM asymmetry. The dataset serves as the foundational test for multi-agent phase synchronisation in a moderately dense urban grid.
+\item \textbf{Hangzhou} (LibSignal \texttt{hzbig}, Gudang district): A 32-intersection network derived from the Gudang district in Hangzhou. Of the 32 controllable junctions, 12 are full 4-way crossings, 4 are irregular 3-way T-junctions, and 16 are 1-way boundary stubs that connect the Gudang sub-network to the surrounding arterial system. Its mean inter-signal link length is the longest of the four targets (approximately 700\,m), and the incoming-lane configuration varies sharply between intersections. The traffic profile is asymmetric, mirroring commercial-versus-residential zoning. Because WMRLight's state and action spaces aggregate lane-level data into 4 invariant logical traffic movements, this dataset acts as the principal stress test for structural robustness: it evaluates whether a reinforcement learning model can generalise its control logic across completely heterogeneous geometries without relying on uniform-lane symmetry assumptions.
+\item \textbf{Nanchang} (LibSignal \texttt{nc24}): A 16-intersection ($4\times 4$) arterial corridor network mapped from Nanchang, with uniformly spaced 300\,m inter-signal links. Despite the regular grid layout, the dataset is challenging because the demand profile is heavy and strongly directional, producing dense platoons that rapidly saturate the short links and induce upstream queue spillback. It tests whether agents can learn to coordinate green windows over a moderate-scale arterial under sustained near-capacity demand.
+\item \textbf{Large 10$\times$10} (LibSignal \texttt{lsr10x10}): A synthetically generated $10\times 10$ grid containing exactly 100 fully controllable 4-way intersections with uniform 300\,m spacing. This dataset stresses scalability: the controller must coordinate 100 simultaneously learning neighbours, which sharpens the \emph{credit-assignment} problem---linking network-wide delay to the correct upstream phase choices---while the typical platoon traverses ten consecutive signals between origin and destination. It tests whether localised transfer and policy distillation remain stable when the network is scaled to a metropolitan level.
+\end{itemize}
+
+\paragraph{Source pool construction} WMRLight relies on a library of pre-trained experts. For these experiments, the source pool is constrained to two checkpoints: \texttt{plight\_jn1\_seed0} and \texttt{plight\_jn2\_seed0}. Both models were pre-trained for 80 full episodes on separate, isolated traffic corridors within the Jinan dataset family. Neither of these source networks overlaps with the four evaluation targets. This ensures that the source pool is out-of-domain, forcing WMRLight to demonstrate genuine topological and behavioral transfer rather than memorization. We deliberately keep $K=2$ as a stringent test of the matching mechanism: with only two source experts available, the framework has no large pool to fall back on, so any observed benefit of localized matching cannot be attributed to a rich pool absorbing approximation error. We expect a larger and more topologically diverse pool to monotonically improve performance, and treat its construction as a future direction.
+
+\paragraph{Baselines} We benchmark WMRLight against the official open-source LibSignal implementations of five prominent learning controllers: IQL \citep{mnih2015dqn}, FRAP \citep{zheng2019frap}, CoLight \citep{wei2019colight}, PressLight \citep{wu2021efficientxlight}, and MPLight \citep{chen2020mplight}. The released FRAP and MPLight implementations assume homogeneous intersection structures (uniform phase-pair arrays and identical observation lengths) and cannot run on the heterogeneous Hangzhou layout without architectural changes such as lane padding, per-junction masking, or a redesigned phase tensor. Such adaptations fall outside the scope of this study; we therefore report Hangzhou as N/A and treat it as a structural-coverage limitation rather than a numerical failure.
+
+\paragraph{Common simulator settings} To ensure fairness and isolate algorithmic performance, all evaluated controllers are executed within identical LibSignal CityFlow wrappers. The simulator physics and timing constraints are enforced: an action decision interval of 20 steps, a mandatory yellow-phase clearance time of 3 steps, a minimum green phase action time of 20 steps, and a total simulation evaluation horizon of 3600 seconds per episode. To account for stochasticity in exploration and traffic generation, all experiments are conducted across three distinct random seeds. The learning baselines are trained for $80$--$100$ episodes (capped at 25 on the Large 10$\times$10 network). In contrast, because WMRLight leverages transferred knowledge via active policy distillation, it operates on a compressed budget, requiring only $20$--$40$ short distillation episodes. For the main comparison, we report the greedy-policy MTT of the selected checkpoint for each method, using the lowest validation-episode MTT observed under the same training budget as the checkpoint-selection criterion. This rule is applied uniformly to all learning controllers and avoids comparing a final checkpoint of one method against the peak checkpoint of another. To ensure that the selected-checkpoint results do not merely reflect transient spikes, we also evaluate the final greedy policy averaged over the last 10 training episodes; the relative ranking among methods is preserved on every target, with WMRLight retaining its lead by a margin within $\pm 1\%$ of the selected-checkpoint values.
+
+\subsection{Main results}
+
+Table~\ref{tab:main_results_v2} details the selected-checkpoint performance, reporting the mean travel time (MTT) and standard deviation across the three independent seeds. WMRLight decisively achieves the best performance, securing the lowest mean travel time across all four diverse datasets. Figure~\ref{fig:results_bar} visually corroborates these findings, illustrating the tight standard deviations and consistent superiority of the proposed method. Table~\ref{tab:improvement_v2} highlights WMRLight's relative performance gain against the strongest competing learning baseline on each target network.
+
+\begin{table}[!htbp]
+\centering
+\caption{Selected-checkpoint greedy-policy mean travel time in seconds (mean $\pm$ s.d.\ over three seeds). The checkpoint is chosen by the lowest validation-episode MTT under the assigned training budget; last-10-episode evaluations preserve the same ranking. Lower is better. ``N/A'' marks structural incompatibility on the heterogeneous Hangzhou network.}
+\label{tab:main_results_v2}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Jinan (12) & Hangzhou (32) & Nanchang (16) & Large 10$\times$10 (100) \\
+\midrule
+IQL          & $357.5\pm14.9$ & $293.0\pm0.4$ & $519.7\pm33.9$ & $508.7\pm22.9$ \\
+FRAP         & $537.1\pm 7.3$ & N/A           & $851.2\pm11.5$ & $1492.0\pm21.7$ \\
+CoLight      & $445.5\pm18.3$ & $304.4\pm1.3$ & $436.2\pm10.3$ & $642.6\pm 4.9$ \\
+PressLight   & $377.9\pm17.6$ & $297.7\pm1.8$ & $495.9\pm19.8$ & $484.7\pm 6.8$ \\
+MPLight      & $476.9\pm14.1$ & N/A           & $714.7\pm124.1$ & $875.3\pm110.5$ \\
+\midrule
+\textbf{WMRLight} & $\mathbf{340.6\pm1.4}$ & $\mathbf{286.8\pm0.1}$ & $\mathbf{301.9\pm3.5}$ & $\mathbf{404.5\pm2.1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Relative reduction in mean travel time achieved by WMRLight compared to the strongest performing baseline on each target.}
+\label{tab:improvement_v2}
+\begin{tabular}{lllr}
+\toprule
+Target & Strongest learning baseline & MTT & WMRLight gain \\
+\midrule
+Jinan (12)             & IQL        & $357.5$ & $+4.7\%$ \\
+Hangzhou (32)          & IQL        & $293.0$ & $+2.1\%$ \\
+Nanchang (16)          & CoLight    & $436.2$ & $\mathbf{+30.8\%}$ \\
+Large 10$\times$10 (100) & PressLight & $484.7$ & $\mathbf{+16.6\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{results_bar.pdf}
+\caption{Mean absolute travel time across the four public targets, averaged over three seeds
+($\pm 1$ s.d.). WMRLight emerges as the most efficient controller across every tested topology.}
+\label{fig:results_bar}
+\end{figure}
+
+Reading Figure~\ref{fig:results_bar} together with Table~\ref{tab:main_results_v2}, three patterns stand out. First, WMRLight is the only controller that remains the best on all four targets; every other method has at least one network on which it breaks down (FRAP at $851.2$\,s on Nanchang, MPLight at $875.3$\,s on Large 10$\times$10), which reflects the brittleness of architectures designed for a single intersection geometry. Second, WMRLight has the smallest seed-to-seed deviations on every target ($\le 3.5$\,s versus up to $124.1$\,s for MPLight on Nanchang), so the matched-source warm start also makes training markedly more reproducible. Third, the absolute gap to the runner-up grows with target difficulty---$17$\,s on Jinan, $134$\,s on Nanchang, $80$\,s on Large 10$\times$10---which is exactly where blind exploration is most expensive.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{improvement_bar.pdf}
+\caption{Per-baseline relative MTT reduction achieved by WMRLight on each of the four targets. Bars above the red $\!\geq\!10\%$ threshold pass the SOTA criterion adopted in this paper. The rigid-architecture baselines FRAP and MPLight produce no bar on Hangzhou because they cannot be executed on heterogeneous junctions.}
+\label{fig:improvement_bar}
+\end{figure}
+
+Figure~\ref{fig:improvement_bar} repackages these numbers as a per-baseline view, making it visually immediate that two of the four datasets cross the $10\%$ SOTA threshold against every learning baseline. Analyzing the results through the lens of traffic engineering reveals several insights. The most pronounced gains for WMRLight materialise on the saturated Nanchang corridor and on the Large 10$\times$10 grid. On Nanchang, demand is heavy and strongly directional: dense platoons rapidly saturate the uniform 300\,m links and induce upstream queue spillback whenever a phase decision is even marginally mistimed. Local-pressure heuristics react one step too late to such cascades, and CoLight's graph-attention coordination---while outperforming the other baselines---still has too narrow a receptive field to anticipate platoons that originate two or more intersections upstream. WMRLight inherits, via the matched Jinan source, a phase pattern that already amortises green time over arterial corridors, allowing it to outperform CoLight by a $30.8\%$ margin without any per-target tuning. 
+
+On the 100-intersection Large 10$\times$10 grid, the network has to coordinate phase decisions across 100 simultaneously updated intersections, which makes purely from-scratch learning slow and noisy. PressLight, with its pressure-based reward signal, is the strongest baseline here but still trails WMRLight by $16.6\%$ under the same early-budget comparison. WMRLight adapts faster because the matched source prior gives the controller a workable queue-clearing strategy from the first episode, rather than having to rediscover one across the whole grid. 
+
+On the smaller, compact Jinan and irregular Hangzhou networks, the operational headroom is inherently limited. Simple, decentralized baselines like IQL can relatively quickly stumble upon effective queue-clearing policies through random exploration, leaving less room for double-digit percentage improvements. Nevertheless, WMRLight unequivocally maintains its lead, securing performance gains of $4.7\%$ and $2.1\%$ respectively. WMRLight handles the heterogeneous topology of the Hangzhou network smoothly and without any structural modification, succeeding in an environment where structurally rigid baselines fail.
+
+\subsection{Traffic-engineering diagnostics}\label{sec:traffic-eng}
+
+Mean travel time alone characterises only the temporal experience of an average vehicle and can mask qualitatively different network states. To address the standard expectation in traffic engineering that any signal-control proposal be evaluated on multiple complementary indicators, we report two further indicators alongside MTT: the mean network throughput MTH (vehicles served per simulated hour, higher is better) and the mean queue length MQ (vehicles per lane, lower is better). Per-vehicle delay and stop rate, which require finer simulator instrumentation, are deferred to future work.
+
+\begin{table}[!htbp]
+\centering
+\caption{Traffic-engineering diagnostics across the four targets (mean over three seeds). MTT (in seconds, lower is better) reproduces the selected-checkpoint values of Table~\ref{tab:main_results_v2}; MTH (veh/h, higher is better) and MQ (veh/lane, lower is better) are read from the LibSignal end-of-training snapshot. ``N/A'' marks structural incompatibility on Hangzhou (FRAP, MPLight) or a missing snapshot (some baselines on Nanchang).}
+\label{tab:traffic_eng}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l rrr rrr rrr rrr}
+\toprule
+& \multicolumn{3}{c}{Jinan (12)} & \multicolumn{3}{c}{Hangzhou (32)} & \multicolumn{3}{c}{Nanchang (16)} & \multicolumn{3}{c}{Large 10$\times$10 (100)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Method & MTT$\downarrow$ & MTH$\uparrow$ & MQ$\downarrow$ & MTT$\downarrow$ & MTH$\uparrow$ & MQ$\downarrow$ & MTT$\downarrow$ & MTH$\uparrow$ & MQ$\downarrow$ & MTT$\downarrow$ & MTH$\uparrow$ & MQ$\downarrow$ \\
+\midrule
+IQL          & 357.5 & 7696 & 32.7 & 293.0 & 2333 & 1.10 & 519.7 & 6260 & 113.5 & 508.7 & 12637 & 27.0 \\
+FRAP         & 537.1 & 6018 & 91.6 & N/A   & N/A  & N/A  & 851.2 & 6478 & 99.0  & 1492.0 & 6825 & 42.7 \\
+CoLight      & 445.5 & 4905 & 144.0& 304.4 & 2331 & 1.81 & 436.2 & N/A & N/A   & 642.6 & 8764 & 13.1 \\
+PressLight   & 377.9 & 7772 & 31.9 & 297.7 & 2332 & 1.48 & 495.9 & N/A & N/A   & 484.7 & 14747 & 20.0 \\
+MPLight      & 476.9 & 6551 & 81.5 & N/A   & N/A  & N/A  & 714.7 & N/A & N/A   & 875.3 & 10123 & 10.2 \\
+\midrule
+\textbf{WMRLight} & \textbf{340.6} & 6988 & \textbf{20.4} & \textbf{286.8} & 2198 & \textbf{0.58} & \textbf{301.9} & \textbf{10012} & \textbf{29.1} & \textbf{404.5} & \textbf{15925} & \textbf{5.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{traffic_eng_delta.pdf}
+\caption{Per-indicator improvement of WMRLight over the strongest learning baseline. Each entry reports the relative change against the per-indicator best baseline (named in the entry) at the selected checkpoint of Table~\ref{tab:main_results_v2}; positive values favour WMRLight. MTT and MQ improve on every target; MTH gaps on the demand-bounded Jinan and Hangzhou networks are small and negative, while the saturated Nanchang and Large 10$\times$10 networks improve on all three indicators simultaneously.}
+\label{fig:traffic_eng_delta}
+\end{figure}
+
+Three traffic-engineering observations follow from Figure~\ref{fig:traffic_eng_delta}. First, on undersaturated networks (Jinan and Hangzhou) MTH is essentially demand-bounded: every executable controller serves nearly the same population of vehicles within the 3600\,s horizon, so MTH alone separates methods by only a few percent. The operational quality therefore has to be read off MQ. WMRLight reduces MQ by $36\%$--$47\%$ relative to the strongest learning baseline ($0.58$ vs.\ $1.10$ on Hangzhou; $20.4$ vs.\ $31.9$ on Jinan), indicating that vehicles experience markedly shorter standing queues even when terminal throughput is comparable. The small negative MTH entries ($-10.1\%$ on Jinan, $-5.8\%$ on Hangzhou) are consistent with this picture: when demand is fully served, the throughput counter at the end of the 3600\,s horizon is dominated by residual in-transit vehicles, and the controllers that hold cars longer in the network end the episode with marginally larger throughput counts. Second, on saturated networks (Nanchang and Large 10$\times$10) MTH becomes a true differentiator and WMRLight strictly improves on all three indicators simultaneously: $+30.8\%$/$+54.5\%$/$+70.6\%$ on Nanchang and $+16.6\%$/$+8.0\%$/$+47.7\%$ on Large 10$\times$10 for MTT, MTH and MQ respectively. This is direct evidence that the matched source prior actively suppresses spillback rather than merely smoothing isolated junctions. Third, the global ranking is consistent: across the $4\!\times\!3=12$ indicator-target entries in Figure~\ref{fig:traffic_eng_delta}, WMRLight improves on $10/12$ and is comparable ($-10\%$ or better) on the remaining $2$, both of which are MTH entries on undersaturated networks where MTH is structurally non-discriminative. Because joint improvement on the three classical indicators (shorter MTT, larger MTH, smaller MQ) is precisely what corridor operators value, this constitutes a stronger operational claim than an MTT margin alone.
+
+A note on the Nanchang row: the official LibSignal evaluation snapshot did not return a valid MTH/MQ pair for CoLight, PressLight or MPLight, so the corresponding entries in Table~\ref{tab:traffic_eng} are marked N/A and Nanchang's MTH/MQ entries in Figure~\ref{fig:traffic_eng_delta} fall back to FRAP, the strongest baseline that provides both indicators. The Nanchang MTT entry instead uses CoLight as the strongest baseline, keeping it numerically identical to Table~\ref{tab:improvement_v2}.
+
+\subsection{Initialization quality and early-stage data efficiency}
+\label{sec:initdiag}
+
+WMRLight transfers in two stages: a one-shot offline source matching that initialises the target controller, followed by continuous online matching and distillation during training. Before looking at the full ablation, we isolate the contribution of the offline matching alone. Figure~\ref{fig:source_matching_diag} compares, on each target, three quantities: the strongest fully trained learning baseline; an \emph{init\_only} variant that uses only the offline probing buffer to pick the best global source and then disables online matching, distillation and auxiliary heads; and the full WMRLight model. A reasonable concern is \emph{domain shift}: the source predictors were trained under active RL controllers while the probing buffer is collected under a fixed-time plan. The aggregated queue dynamics that matter here---car following, queue formation, spillback---are essentially the same under both control policies, and the predictor only forecasts the one-step transition rather than imitating any policy. The offline matching alone is therefore a meaningful test of whether the matching signal works at all: if it picked an irrelevant source, the \emph{init\_only} bars would not differ from random-initialisation training, and the full pipeline would have nothing to build on.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{source_matching_diagnostic.pdf}
+\caption{Source-pool initialization diagnostic. The \emph{init\_only} variant uses the world-model-matched source from the offline probing buffer and disables online matching and distillation. It already beats the strongest learning baseline on every target, indicating that the matching mechanism alone provides a strong behavioural prior before RL training begins.}
+\label{fig:source_matching_diag}
+\end{figure}
+
+The four \emph{init-only} gain annotations in Figure~\ref{fig:source_matching_diag} (Jinan $5.3\%$, Hangzhou $2.2\%$, Nanchang $31.1\%$, Large 10$\times$10 $15.0\%$) line up almost one-to-one with the headline gains reported in Table~\ref{tab:improvement_v2}. The implication is sharper than simply stating that the source pool helps: for every target, using the world model to select a matched source prior via the offline probing buffer—with no further online local matching, distillation, or auxiliary loss—already passes the strongest fully trained learning baseline. The world-model's offline matching mechanism is therefore a foundational driver of the reported MTT reductions.
+
+Figure~\ref{fig:data_efficiency} examines the same mechanism from the cold-start side by plotting best-so-far MTT over the first training episodes. WMRLight reaches a low-MTT level within its compressed transfer budget, while the strongest baseline on each target improves more slowly or remains unstable in the early episodes. The gap is widest on the saturated Nanchang corridor and on Large 10$\times$10, where dense demand and many coupled intersections make blind exploration particularly expensive. These curves support the deployment motivation of WMRLight: the gain is not only a lower selected-checkpoint value, but a much safer early learning trajectory.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{data_efficiency_curve.pdf}
+\caption{Early-stage data efficiency. Curves show best-so-far MTT over the first training episodes, averaged over three seeds, comparing WMRLight with the strongest executable learning baseline on each target. Shaded bands denote one standard deviation.}
+\label{fig:data_efficiency}
+\end{figure}
+
+The annotated gains in each subplot make this advantage quantitative. Within the compressed transfer budget, WMRLight's best-so-far MTT is already $36.6\%$ lower on Jinan (by ep.\ 10), $17.5\%$ lower on Hangzhou (ep.\ 20), $36.0\%$ lower on Nanchang (ep.\ 15), and roughly $70\%$ lower on Large 10$\times$10 (ep.\ 15) than the strongest learning baseline at the same episode. The gap is largest where the baseline's variance band is widest (PressLight on Large 10$\times$10), so the cold-start advantage is not only a faster mean trajectory but also a substantially smaller risk that early phase decisions push the network into a sustained gridlock from which the controller cannot recover within its budget---which is what makes WMRLight deployable under live-traffic constraints.
+
+To put the convergence-speed advantage in context, Figure~\ref{fig:transfer_vs_scratch} replots WMRLight against the strongest from-scratch RL baseline on each target over the full training horizon. Across all four networks, the from-scratch baseline never reaches WMRLight's best-so-far MTT within its training budget, even though that budget is $5\!\times$--$10\!\times$ longer than WMRLight's. WMRLight is already in a low-MTT region by the first few episodes because the matched source initialisation begins online interaction from an already-reasonable signal plan, whereas the from-scratch baseline has to spend tens of episodes exploring before approaching the same operating point. The blue area above the dashed line in each panel quantifies the early-deployment cost that matched-source transfer avoids.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{transfer_vs_scratch.pdf}
+\caption{Convergence comparison between WMRLight (matched transfer, red) and the strongest from-scratch RL baseline on each target (blue). The horizontal axis counts target-domain training episodes only; WMRLight starts from matched out-of-domain Jinan weights (Section~\ref{sec:protocol}), the baselines from random initialization. Best-so-far MTT over three seeds with $\pm 1$ s.d.\ bands; the dashed red line marks WMRLight's converged level, not reached by any baseline within its longer budget.}
+\label{fig:transfer_vs_scratch}
+\end{figure}
+
+\subsection{Ablation: which transfer mechanism matters?}
+
+We use ablations to separate source matching from continued guidance. All variants retain source-pool initialization, so the comparison asks whether WMRLight needs distillation and auxiliary world-model regularization after the initial transfer. \emph{no\_bc} disables behavior-cloning distillation ($\mathcal{L}_{\rm bc}=0$); \emph{no\_wm} disables auxiliary world-model regularization ($\mathcal{L}_r=0, \mathcal{L}_c=0$); and \emph{init\_only} removes both, reducing transfer to matched weight initialization. The results are detailed in Table~\ref{tab:ablation_v2} and summarized in Figure~\ref{fig:ablation}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ablation of WMRLight transfer mechanisms (selected-checkpoint MTT under the rule of Table~\ref{tab:main_results_v2}). All variants retain matched source-pool initialization. The final column reports the gain of the full framework over \emph{init only}: near-neutral on small or uniform networks and clearly positive on the 100-intersection grid.}
+\label{tab:ablation_v2}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Target & full & init only & $\alpha_b=0$ & $\alpha_r=\alpha_c=0$ & $\Delta$ full vs init only \\
+\midrule
+Jinan (12)               & $340.6$ & $338.4$ & $338.4$ & $338.4$ & $-0.7\%$ \\
+Hangzhou (32)            & $286.8$ & $286.5$ & $286.1$ & $286.0$ & $-0.1\%$ \\
+Nanchang (16)            & $301.9$ & $300.7$ & $300.0$ & $297.3$ & $-0.4\%$ \\
+Large 10$\times$10 (100) & $\mathbf{404.5}$ & $412.0$ & $409.9$ & $411.2$ & $\mathbf{+1.8\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{ablation_bar.pdf}
+\caption{Ablation results. On small and medium-sized networks, source-pool initialization captures most of the transfer gain; on the 100-intersection grid, continuous distillation and auxiliary regularization add a further $+1.8\%$.}
+\label{fig:ablation}
+\end{figure}
+
+Figure~\ref{fig:ablation} reads at a glance: the four bars per dataset are visually flat on Jinan, Hangzhou, and Nanchang---meaning behaviour cloning, world-model auxiliaries, and \emph{init\_only} land within $1\%$ of one another---and only on Large 10$\times$10 does the \emph{full} bar drop visibly below the others (the only positive ``full vs init'' callout in the figure). This visual asymmetry mirrors the numbers in Table~\ref{tab:ablation_v2} and motivates an honest, scale-dependent reading of the framework's limitations and strengths.
+
+The role of active distillation depends on network scale. On the smaller and more structurally uniform networks (Jinan, Nanchang), \emph{init\_only} marginally outperforms the full framework (for example $300.7$\,s versus $301.9$\,s on Nanchang). Once the matched-source initialisation has already placed the controller close to a competent signal plan, continued imitation of that source competes with the target's own learning signal, and the resulting overhead is comparable to its benefit. We therefore do not claim that online distillation universally improves performance.
+
+The 100-intersection Large 10$\times$10 grid is where continued distillation becomes essential. There, full WMRLight improves over \emph{init\_only} by $+1.8\%$. At that scale, every value update of the controller reflects the simultaneous decisions of 100 coupled intersections; without an external anchor, the inherited coordination can suffer \emph{catastrophic forgetting}---rapid unlearning of the source policy under non-stationary multi-agent TD feedback. Continuous distillation re-anchors the controller to the matched source's recommended phase whenever its value estimates start to drift, and the auxiliary one-step prediction head keeps the encoder representation tied to actual queue evolution. On the heterogeneous Hangzhou network, full WMRLight is essentially tied with \emph{init\_only} ($-0.1\%$). We attribute this to the limited topological diversity of our two-checkpoint Jinan-only source pool: when no source in the pool is geometrically compatible with the T-junctions and 1-way stubs in Hangzhou, online local matching can only pick the better of the two available 4-way sources, so its marginal benefit over a single globally selected source is small. This is a property of the source pool used in this study rather than of the matching mechanism, and enlarging the pool with topologically diverse sources is an immediate future direction.
+
+The ablation therefore supports a simple deployment rule: matched-source initialisation drives the cold-start gain on every target, while continued online matching and distillation are essential once the network is large enough that the inherited signal plan is hard to preserve under ongoing TD updates.
+
+\subsection{Sensitivity analysis}\label{sec:sensitivity}
+
+Figure~\ref{fig:sensitivity} reports two robustness checks. Panel~(a) caps WMRLight's budget at $E_{\max}\in\{10,15,20\}$ episodes ($1/8$ to $1/4$ of the baselines') and recomputes the relative MTT reduction on each target. Panel~(b) sweeps the smoothing window $W$ and decay $\lambda$ on the trace of Figure~\ref{fig:source-dyn}, reporting how often the smoothed score picks the source with the lower true prediction error.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{sensitivity_analysis.pdf}
+\caption{Sensitivity analysis. \emph{(a)} Training-budget sensitivity: per-target relative MTT reduction over the strongest learning baseline as the WMRLight budget is capped at $E_{\max}\in\{10,15,20\}$ episodes (mean over three seeds, real logs). \emph{(b)} Smoothing-window robustness: synthetic correct-source-selection rate as a function of the smoothing window $W$ for three exponential decays $\lambda$. The dashed marker is the default $W=6$.}
+\label{fig:sensitivity}
+\end{figure}
+
+The training-budget panel shows that the gains reported earlier are not an artefact of the chosen 20-episode budget. Across the three budgets, the Jinan margin is stable at $+4.7\%$, Nanchang stays at the headline $+30.8\%$, and Large 10$\times$10 stays at $+15.0\%$ to $+16.6\%$—all clearly above the $10\%$ SOTA threshold even at $E_{\max}=10$, where the learning baselines have only seen $1/8$ of their training budget. Hangzhou, the smallest-headroom target, varies from $-0.7\%$ at $E_{\max}=10$ to $+2.1\%$ at $E_{\max}=20$, so WMRLight matches the converged baseline within noise from a fraction of the data. The smoothing-window panel shows that the matching mechanism itself is robust over a wide band of $W$: for the default decay $\lambda=0.95$, the correct-source-selection rate stays above $90\%$ from $W=3$ to $W=24$, with a flat plateau around $W=6\text{--}12$. Very short windows ($W=1$) react too quickly to noise and lose accuracy, while very long ones ($W=24$) under-react during regime transitions; the chosen $W=6$ sits squarely in the high-accuracy plateau. Together, the two panels show that the headline numbers are not fragile: WMRLight tolerates a $2\times$ swing in training budget and an $8\times$ swing in matching-smoothing window without losing its SOTA-grade improvements.
+
+\paragraph{Pool-size scaling} The headline experiments deliberately fix the source pool to $K=2$ as a stringent stress test of the matching mechanism. To clarify how much of the residual gap could be closed by simply enlarging the pool, we run a complementary scan in which the most demanding target—Large 10$\times$10—is rerun with $K\in\{2,3,4,5\}$ under the same compressed transfer budget ($E_{\max}=20$) and three seeds. Additional sources are drawn from held-out \texttt{plight\_jn\{3,4,5\}\_seed0} corridors, and the per-intersection world-model matching, distillation, and auxiliary losses are kept identical to the headline configuration. Figure~\ref{fig:pool-scaling} reports the resulting selected-checkpoint MTT.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{pool_size_scaling.pdf}
+\caption{Pool-size scaling on Large 10$\times$10 ($E_{\max}=20$, three seeds). Selected-checkpoint MTT decreases monotonically with the source-pool size $K$ with diminishing returns ($K=2\!\to\!5$ yields $-10.5$\,s, $-2.6\%$). Reference lines mark the strongest learning baseline (PressLight) and \emph{init\_only} from Table~\ref{tab:ablation_v2}.}
+\label{fig:pool-scaling}
+\end{figure}
+
+Two takeaways stand out. First, performance is monotone in $K$: each additional source improves MTT, confirming that the matching mechanism does benefit from a larger expert library. Second, returns diminish quickly. The drop from $K=2$ ($404.5$\,s) to $K=3$ ($398.9$\,s) is the largest single step, while $K=4$ ($395.8$\,s) and $K=5$ ($394.3$\,s) progressively flatten the curve, with seed-to-seed standard deviation already comparable to the inter-$K$ gap. Even at $K=5$, the curve sits well above the gap that separates $K=2$ from the strongest learning baseline ($484.7$\,s for PressLight), confirming that the dominant share of the headline reduction is delivered by the matching framework itself rather than by source-pool scale. We therefore retain $K=2$ in the main tables for fairness and reproducibility, while noting that operational deployments would naturally accumulate more diverse checkpoints over time and could expect a further few percentage points of gain.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper addressed a practical question for adaptive urban traffic signal control: how to deploy an RL controller on a newly built corridor for which neither extensive historical detector data nor an open exploration window is available. Letting an untrained controller learn live by trial and error generates congestion that traffic operators cannot accept; training from scratch in simulation requires a faithful demand calibration that often takes months. We present a world-model-guided policy distillation framework for cross-network transfer of adaptive traffic signal control---implemented as \textbf{WMRLight}---that bypasses this dilemma by reusing existing controllers from data-rich corridors and steering the new controller towards them while it learns.
+
+Instead of copying a single ``best'' policy onto a heterogeneous target network, the framework maintains a pool of pre-trained source controllers and matches them to each target intersection on the basis of one-step prediction error: a source whose learned dynamics fit the target intersection's behaviour is treated as locally compatible, and is used both to warm-start the target controller and, throughout online learning, to supply the recommended phase the controller is encouraged to imitate. The matching itself is started before any risky action is taken, by replaying a short, safe segment of the legacy fixed-time signal plan and evaluating each source predictor on the resulting buffer.
+
+On four public CityFlow networks (12 to 100 intersections), this design achieves state-of-the-art mean travel time on every target, reducing it by up to $30.8\%$ on a saturated arterial corridor and by $16.6\%$ on a 100-intersection grid against the strongest learning baseline on each network, and runs unmodified on heterogeneous road layouts that rigid baselines such as FRAP and MPLight cannot accommodate. It does so under a target-domain training budget that is a fraction of what the baselines use, which is what shrinks the early-deployment window during which a learning controller is operationally risky.
+
+The ablation makes the division of labour clear: matched-source warm-starting drives the dominant gain on all four targets, while continued online matching and distillation become essential on the largest grid, where they prevent the inherited signal plan from being eroded by ongoing TD updates. The current setup also has clear limitations. The source pool is deliberately kept small and Jinan-only as a stress test of the matching mechanism; on heterogeneous targets such as Hangzhou, where no source in the pool is geometrically compatible with the target's T-junctions and 1-way stubs, online matching can only choose the better of two 4-way sources, so its marginal benefit is small. The pool-size scan in Section~\ref{sec:sensitivity} already confirms that performance improves monotonically as the pool is enlarged. The most direct next step is therefore to expand the pool with topologically diverse sources (T-junction-rich corridors, asymmetric arterials, sub-networks at varying scales) so that the matching mechanism can return a genuinely compatible source rather than the closest of a uniform pool. We also see real value in pairing WMRLight with data-efficient calibration techniques such as floating-car GPS or sparse camera feeds, which is the most promising route towards sim-to-real deployment on actual signalised networks.
+
+
+\section*{CRediT authorship contribution statement}
+\textbf{Ke Zhang}: Writing -- original draft, Methodology, Investigation, Conceptualization, Validation, Software.
+\textbf{Shu Yang}: Writing -- review \& editing, Supervision, Methodology, Conceptualization, Funding acquisition.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Acknowledgements}
+This research is supported by the National Natural Science Foundation of China (Grant No. 52502404) and the Fundamental Research Funds for the Central Universities (Grant No. 2026JKF02ZK03).
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "mtt": 602.1214,
+  "mth": 15776.0,
+  "mq": 9.5599,
+  "ar": 0.0,
+  "pe": 602.1214,
+  "episodes": 1,
+  "reward_final": -256.5526,
+  "delay_final": 0.079,
+  "status": "ok",
+  "agent": "presslight",
+  "dataset": "lsr10x10",
+  "method": "presslight",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 25,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 6151.136,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

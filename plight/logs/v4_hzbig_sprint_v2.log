@@ -1,0 +1,50 @@
+[source-pool] 2 ckpts: ['plight_jn1_seed0', 'plight_jn2_seed0']
+[wave 0] launching 3 jobs with max_workers=9
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=1 rc=0 mtt=316.7475
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=0 rc=0 mtt=316.7475
+[done] wave=0 dataset=hzbig method=maxpressure tag=default seed=2 rc=0 mtt=316.7475
+[wave 1] launching 6 jobs with max_workers=9
+[done] wave=1 dataset=hzbig method=frap tag=default seed=0 rc=1 mtt=None
+[done] wave=1 dataset=hzbig method=frap tag=default seed=1 rc=1 mtt=None
+[done] wave=1 dataset=hzbig method=frap tag=default seed=2 rc=1 mtt=None
+[done] wave=1 dataset=hzbig method=iql tag=default seed=2 rc=0 mtt=292.8868
+[done] wave=1 dataset=hzbig method=iql tag=default seed=1 rc=0 mtt=293.3283
+[done] wave=1 dataset=hzbig method=iql tag=default seed=0 rc=0 mtt=294.5244
+[wave 2] launching 9 jobs with max_workers=9
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=2 rc=1 mtt=None
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=1 rc=1 mtt=None
+[done] wave=2 dataset=hzbig method=mplight tag=default seed=0 rc=1 mtt=None
+[done] wave=2 dataset=hzbig method=colight tag=default seed=0 rc=0 mtt=306.9419
+[done] wave=2 dataset=hzbig method=colight tag=default seed=1 rc=0 mtt=308.5
+[done] wave=2 dataset=hzbig method=colight tag=default seed=2 rc=0 mtt=312.1031
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=0 rc=0 mtt=298.8935
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=1 rc=0 mtt=300.9625
+[done] wave=2 dataset=hzbig method=presslight tag=default seed=2 rc=0 mtt=305.9781
+[wave 3] launching 3 jobs with max_workers=9
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=1 rc=0 mtt=285.587962962963
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=0 rc=0 mtt=284.42382154882154
+[done] wave=3 dataset=hzbig method=wmrlight tag=wm_main seed=2 rc=0 mtt=284.87415824915826
+{
+  "jn3": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "hzbig": {
+    "ok": false,
+    "wm_best_mtt": 284.42382154882154,
+    "second_best_mtt": 292.8868,
+    "maxpressure_mtt": 316.7475,
+    "improvement_vs_second": 0.02889504904686199,
+    "improvement_vs_maxpressure": 0.10204872477660744
+  },
+  "nc24": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "lsr10x10": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "overall_ok": false
+}
+[sprint] total wall-clock: 1.02h, rows: 21

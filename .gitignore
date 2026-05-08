@@ -1,0 +1,32 @@
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local editor state
+.venv/
+venv/
+.idea/
+.vscode/
+
+# External dependency checkout; keep project code/results in this repository.
+.external_LibSignal/
+.libsignal_workspaces/
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.spl
+*.synctex.gz
+/elsarticle-template-num.log
+/elsarticle-template-num.out
+
+# Local monitoring scratch logs, not experiment outputs
+plight/logs/watch.log
+
+# OS/editor noise
+.DS_Store
+*~

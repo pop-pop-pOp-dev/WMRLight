@@ -1,0 +1,9 @@
+cityflow==0.1
+numpy==2.2.5
+torch==2.5.1
+torch-geometric==2.7.0
+matplotlib==3.10.8
+pandas==2.3.3
+pyyaml==6.0.2
+tqdm==4.67.1
+tensorboard==2.20.0

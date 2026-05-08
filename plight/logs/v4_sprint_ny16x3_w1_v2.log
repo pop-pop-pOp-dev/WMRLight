@@ -1,0 +1,5 @@
+[source-pool] skipped (only baseline waves requested)
+[wave 1] launching 6 jobs with max_workers=9
+[done] wave=1 dataset=ny16x3 method=iql tag=default seed=0 rc=0 mtt=212.7564
+[done] wave=1 dataset=ny16x3 method=iql tag=default seed=1 rc=0 mtt=224.8208
+[done] wave=1 dataset=ny16x3 method=iql tag=default seed=2 rc=0 mtt=282.5457

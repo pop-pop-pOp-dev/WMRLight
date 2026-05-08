@@ -1,0 +1,22 @@
+{
+  "mtt": null,
+  "mth": null,
+  "mq": null,
+  "ar": null,
+  "pe": null,
+  "episodes": 0,
+  "reward_final": null,
+  "status": "no_final_line",
+  "agent": "dqn",
+  "dataset": "jn3",
+  "method": "iql",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 100,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 5683.228,
+  "returncode": -9,
+  "framework": "libsignal_official"
+}

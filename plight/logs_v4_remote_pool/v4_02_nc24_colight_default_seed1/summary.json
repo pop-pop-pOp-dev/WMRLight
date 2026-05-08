@@ -1,0 +1,22 @@
+{
+  "mtt": null,
+  "mth": null,
+  "mq": null,
+  "ar": null,
+  "pe": null,
+  "episodes": 0,
+  "reward_final": null,
+  "status": "no_final_line",
+  "agent": "colight",
+  "dataset": "nc24",
+  "method": "colight",
+  "tag": "default",
+  "seed": 1,
+  "episodes_requested": 80,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 2662.77,
+  "returncode": 1,
+  "framework": "libsignal_official"
+}

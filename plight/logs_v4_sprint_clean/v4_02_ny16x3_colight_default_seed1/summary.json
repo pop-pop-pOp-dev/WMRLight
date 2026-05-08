@@ -1,0 +1,23 @@
+{
+  "mtt": 1499.9062,
+  "mth": 1017.0,
+  "mq": 21.7447,
+  "ar": 0.4010978399433428,
+  "pe": 1764.5860481586403,
+  "episodes": 25,
+  "reward_final": -1038.1962,
+  "delay_final": 0.1247,
+  "status": "ok",
+  "agent": "colight",
+  "dataset": "ny16x3",
+  "method": "colight",
+  "tag": "default",
+  "seed": 1,
+  "episodes_requested": 25,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 2690.37,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

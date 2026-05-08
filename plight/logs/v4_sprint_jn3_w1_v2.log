@@ -1,0 +1,28 @@
+[source-pool] skipped (only baseline waves requested)
+[wave 1] launching 6 jobs with max_workers=9
+[done] wave=1 dataset=jn3 method=iql tag=default seed=1 rc=0 mtt=350.6828
+[done] wave=1 dataset=jn3 method=iql tag=default seed=0 rc=0 mtt=448.3516
+[done] wave=1 dataset=jn3 method=iql tag=default seed=2 rc=0 mtt=416.0111
+[done] wave=1 dataset=jn3 method=frap tag=default seed=2 rc=0 mtt=666.9234
+[done] wave=1 dataset=jn3 method=frap tag=default seed=0 rc=0 mtt=812.2079
+[done] wave=1 dataset=jn3 method=frap tag=default seed=1 rc=0 mtt=660.0099
+{
+  "jn3": {
+    "ok": false,
+    "reason": "no WMRLight rows"
+  },
+  "ny16x3": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "nc24": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "lsr10x10": {
+    "ok": false,
+    "reason": "no successful rows"
+  },
+  "overall_ok": false
+}
+[sprint] total wall-clock: 3.36h, rows: 6

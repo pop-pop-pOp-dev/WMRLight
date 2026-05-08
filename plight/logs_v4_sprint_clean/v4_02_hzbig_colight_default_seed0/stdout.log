@@ -1,0 +1,254 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+saveReplay is not set to true in config file!
+building world...
+creating intersections...
+intersections created.
+parsing roads...
+roads parsed.
+world built.
+<agent.colight.CoLightAgent object at 0x7f60f6dc0220>
+2026-04-29 16:49:39 (INFO): step:3600/3600, q_loss:0, rewards:-217.9216766357422, queue:12.095833778381348, delay:0.12669126689434052, throughput:2162
+2026-04-29 16:49:39 (INFO): episode:0/80, real avg travel time:564.5526094276095
+saveReplay is not set to true in config file!
+2026-04-29 16:49:51 (INFO): step:3600/3600, q_loss:0, rewards:-254.3295135498047, queue:14.247221946716309, delay:0.12144209444522858, throughput:2082
+2026-04-29 16:49:51 (INFO): episode:1/80, real avg travel time:667.040404040404
+saveReplay is not set to true in config file!
+2026-04-29 16:50:03 (INFO): step:3600/3600, q_loss:0, rewards:-209.37396240234375, queue:11.846528053283691, delay:0.1294715851545334, throughput:2193
+2026-04-29 16:50:03 (INFO): episode:2/80, real avg travel time:548.5547138047139
+saveReplay is not set to true in config file!
+2026-04-29 16:50:16 (INFO): step:3600/3600, q_loss:0, rewards:-243.7109375, queue:13.709375381469727, delay:0.13084138929843903, throughput:2154
+2026-04-29 16:50:16 (INFO): episode:3/80, real avg travel time:594.8661616161617
+saveReplay is not set to true in config file!
+2026-04-29 16:50:28 (INFO): step:3600/3600, q_loss:0, rewards:-233.24583435058594, queue:13.048263549804688, delay:0.12387406080961227, throughput:2061
+2026-04-29 16:50:28 (INFO): episode:4/80, real avg travel time:597.016835016835
+saveReplay is not set to true in config file!
+2026-04-29 16:50:46 (INFO): step:3600/3600, q_loss:56.87276077270508, rewards:-268.04998779296875, queue:15.140277862548828, delay:0.13019409775733948, throughput:2087
+2026-04-29 16:50:46 (INFO): episode:5/80, real avg travel time:645.7727272727273
+saveReplay is not set to true in config file!
+2026-04-29 16:51:08 (INFO): step:3600/3600, q_loss:78.99966430664062, rewards:-124.55461883544922, queue:7.316666603088379, delay:0.12878547608852386, throughput:2315
+2026-04-29 16:51:08 (INFO): episode:6/80, real avg travel time:444.3834175084175
+saveReplay is not set to true in config file!
+2026-04-29 16:51:30 (INFO): step:3600/3600, q_loss:136.68429565429688, rewards:-105.31639862060547, queue:6.080555438995361, delay:0.12987343966960907, throughput:2319
+2026-04-29 16:51:30 (INFO): episode:7/80, real avg travel time:415.64141414141415
+saveReplay is not set to true in config file!
+2026-04-29 16:51:52 (INFO): step:3600/3600, q_loss:200.21234130859375, rewards:-111.9521255493164, queue:6.548611164093018, delay:0.1397656947374344, throughput:2300
+2026-04-29 16:51:52 (INFO): episode:8/80, real avg travel time:424.68223905723903
+saveReplay is not set to true in config file!
+2026-04-29 16:52:14 (INFO): step:3600/3600, q_loss:308.5899658203125, rewards:-118.08815002441406, queue:7.021180629730225, delay:0.13424816727638245, throughput:2310
+2026-04-29 16:52:14 (INFO): episode:9/80, real avg travel time:437.47727272727275
+saveReplay is not set to true in config file!
+2026-04-29 16:52:37 (INFO): step:3600/3600, q_loss:140.14288330078125, rewards:-93.34294891357422, queue:5.516666889190674, delay:0.1360633373260498, throughput:2274
+2026-04-29 16:52:37 (INFO): episode:10/80, real avg travel time:398.3661616161616
+saveReplay is not set to true in config file!
+2026-04-29 16:52:59 (INFO): step:3600/3600, q_loss:230.5949249267578, rewards:-84.30879211425781, queue:5.036805629730225, delay:0.128808856010437, throughput:2321
+2026-04-29 16:52:59 (INFO): episode:11/80, real avg travel time:389.53872053872055
+saveReplay is not set to true in config file!
+2026-04-29 16:53:22 (INFO): step:3600/3600, q_loss:78.68460083007812, rewards:-90.10602569580078, queue:5.272916793823242, delay:0.13722048699855804, throughput:2299
+2026-04-29 16:53:22 (INFO): episode:12/80, real avg travel time:393.35395622895624
+saveReplay is not set to true in config file!
+2026-04-29 16:53:45 (INFO): step:3600/3600, q_loss:62.72882843017578, rewards:-115.40481567382812, queue:6.572916507720947, delay:0.14109066128730774, throughput:2291
+2026-04-29 16:53:45 (INFO): episode:13/80, real avg travel time:418.13425925925924
+saveReplay is not set to true in config file!
+2026-04-29 16:54:08 (INFO): step:3600/3600, q_loss:71.27130889892578, rewards:-113.80628967285156, queue:6.672569274902344, delay:0.14943422377109528, throughput:2318
+2026-04-29 16:54:08 (INFO): episode:14/80, real avg travel time:430.23526936026934
+saveReplay is not set to true in config file!
+2026-04-29 16:54:30 (INFO): step:3600/3600, q_loss:79.78399658203125, rewards:-92.9244384765625, queue:5.44444465637207, delay:0.13937856256961823, throughput:2329
+2026-04-29 16:54:30 (INFO): episode:15/80, real avg travel time:398.47727272727275
+saveReplay is not set to true in config file!
+2026-04-29 16:54:53 (INFO): step:3600/3600, q_loss:66.5233154296875, rewards:-99.95841979980469, queue:5.779860973358154, delay:0.1462266594171524, throughput:2326
+2026-04-29 16:54:53 (INFO): episode:16/80, real avg travel time:407.10016835016836
+saveReplay is not set to true in config file!
+2026-04-29 16:55:16 (INFO): step:3600/3600, q_loss:71.15351867675781, rewards:-101.17945098876953, queue:6.007291793823242, delay:0.16081878542900085, throughput:2312
+2026-04-29 16:55:16 (INFO): episode:17/80, real avg travel time:408.67676767676767
+saveReplay is not set to true in config file!
+2026-04-29 16:55:38 (INFO): step:3600/3600, q_loss:170.74188232421875, rewards:-96.16157531738281, queue:5.728819370269775, delay:0.1474512666463852, throughput:2327
+2026-04-29 16:55:38 (INFO): episode:18/80, real avg travel time:404.1489898989899
+saveReplay is not set to true in config file!
+2026-04-29 16:56:01 (INFO): step:3600/3600, q_loss:55.75382995605469, rewards:-86.47740173339844, queue:5.11597204208374, delay:0.14759008586406708, throughput:2303
+2026-04-29 16:56:01 (INFO): episode:19/80, real avg travel time:388.3051346801347
+saveReplay is not set to true in config file!
+2026-04-29 16:56:24 (INFO): step:3600/3600, q_loss:52.01228332519531, rewards:-160.32806396484375, queue:9.247221946716309, delay:0.17546549439430237, throughput:2326
+2026-04-29 16:56:24 (INFO): episode:20/80, real avg travel time:486.1271043771044
+saveReplay is not set to true in config file!
+2026-04-29 16:56:47 (INFO): step:3600/3600, q_loss:59.224361419677734, rewards:-137.95101928710938, queue:7.86840295791626, delay:0.16066890954971313, throughput:2229
+2026-04-29 16:56:47 (INFO): episode:21/80, real avg travel time:446.63973063973066
+saveReplay is not set to true in config file!
+2026-04-29 16:57:10 (INFO): step:3600/3600, q_loss:46.04548645019531, rewards:-98.84019470214844, queue:5.877430438995361, delay:0.1540014147758484, throughput:2308
+2026-04-29 16:57:10 (INFO): episode:22/80, real avg travel time:408.3678451178451
+saveReplay is not set to true in config file!
+2026-04-29 16:57:33 (INFO): step:3600/3600, q_loss:50.69698715209961, rewards:-121.58045959472656, queue:6.72569465637207, delay:0.15818510949611664, throughput:2240
+2026-04-29 16:57:33 (INFO): episode:23/80, real avg travel time:417.67171717171715
+saveReplay is not set to true in config file!
+2026-04-29 16:57:55 (INFO): step:3600/3600, q_loss:43.438079833984375, rewards:-114.94602966308594, queue:6.5645833015441895, delay:0.15635786950588226, throughput:2285
+2026-04-29 16:57:55 (INFO): episode:24/80, real avg travel time:417.05176767676767
+saveReplay is not set to true in config file!
+2026-04-29 16:58:17 (INFO): step:3600/3600, q_loss:45.827125549316406, rewards:-101.51315307617188, queue:5.796527862548828, delay:0.15359823405742645, throughput:2316
+2026-04-29 16:58:17 (INFO): episode:25/80, real avg travel time:406.361531986532
+saveReplay is not set to true in config file!
+2026-04-29 16:58:40 (INFO): step:3600/3600, q_loss:63.48103332519531, rewards:-111.52934265136719, queue:6.53819465637207, delay:0.16478127241134644, throughput:2313
+2026-04-29 16:58:40 (INFO): episode:26/80, real avg travel time:423.3308080808081
+saveReplay is not set to true in config file!
+2026-04-29 16:59:02 (INFO): step:3600/3600, q_loss:50.61246109008789, rewards:-106.14379119873047, queue:6.0604166984558105, delay:0.15966381132602692, throughput:2328
+2026-04-29 16:59:02 (INFO): episode:27/80, real avg travel time:410.9103535353535
+saveReplay is not set to true in config file!
+2026-04-29 16:59:25 (INFO): step:3600/3600, q_loss:44.985286712646484, rewards:-93.63463592529297, queue:5.370833396911621, delay:0.15445876121520996, throughput:2303
+2026-04-29 16:59:25 (INFO): episode:28/80, real avg travel time:393.456228956229
+saveReplay is not set to true in config file!
+2026-04-29 16:59:47 (INFO): step:3600/3600, q_loss:34.15991973876953, rewards:-78.26371765136719, queue:4.643055438995361, delay:0.14862920343875885, throughput:2305
+2026-04-29 16:59:47 (INFO): episode:29/80, real avg travel time:374.6359427609428
+saveReplay is not set to true in config file!
+2026-04-29 17:00:09 (INFO): step:3600/3600, q_loss:26.5956974029541, rewards:-80.3237075805664, queue:4.731597423553467, delay:0.14575307071208954, throughput:2323
+2026-04-29 17:00:09 (INFO): episode:30/80, real avg travel time:379.72895622895624
+saveReplay is not set to true in config file!
+2026-04-29 17:00:32 (INFO): step:3600/3600, q_loss:32.14122009277344, rewards:-67.36620330810547, queue:3.999305486679077, delay:0.13371872901916504, throughput:2318
+2026-04-29 17:00:32 (INFO): episode:31/80, real avg travel time:362.0681818181818
+saveReplay is not set to true in config file!
+2026-04-29 17:00:54 (INFO): step:3600/3600, q_loss:19.055408477783203, rewards:-73.11741638183594, queue:4.296527862548828, delay:0.14892293512821198, throughput:2326
+2026-04-29 17:00:54 (INFO): episode:32/80, real avg travel time:367.2546296296296
+saveReplay is not set to true in config file!
+2026-04-29 17:01:17 (INFO): step:3600/3600, q_loss:13.277628898620605, rewards:-73.39749908447266, queue:4.362152576446533, delay:0.14162561297416687, throughput:2317
+2026-04-29 17:01:17 (INFO): episode:33/80, real avg travel time:368.6043771043771
+saveReplay is not set to true in config file!
+2026-04-29 17:01:40 (INFO): step:3600/3600, q_loss:8.44438362121582, rewards:-71.68260192871094, queue:4.229514122009277, delay:0.14923934638500214, throughput:2307
+2026-04-29 17:01:40 (INFO): episode:34/80, real avg travel time:366.1881313131313
+saveReplay is not set to true in config file!
+2026-04-29 17:02:03 (INFO): step:3600/3600, q_loss:7.463216781616211, rewards:-90.64842987060547, queue:5.286110877990723, delay:0.15677660703659058, throughput:2324
+2026-04-29 17:02:03 (INFO): episode:35/80, real avg travel time:392.270202020202
+saveReplay is not set to true in config file!
+2026-04-29 17:02:25 (INFO): step:3600/3600, q_loss:7.104943752288818, rewards:-63.716949462890625, queue:3.8256945610046387, delay:0.1472192406654358, throughput:2328
+2026-04-29 17:02:25 (INFO): episode:36/80, real avg travel time:357.2958754208754
+saveReplay is not set to true in config file!
+2026-04-29 17:02:48 (INFO): step:3600/3600, q_loss:6.066112518310547, rewards:-82.51000213623047, queue:4.619444370269775, delay:0.13716623187065125, throughput:2332
+2026-04-29 17:02:48 (INFO): episode:37/80, real avg travel time:373.3400673400673
+saveReplay is not set to true in config file!
+2026-04-29 17:03:10 (INFO): step:3600/3600, q_loss:6.325889587402344, rewards:-50.423702239990234, queue:2.9899306297302246, delay:0.1250246912240982, throughput:2326
+2026-04-29 17:03:10 (INFO): episode:38/80, real avg travel time:337.75547138047136
+saveReplay is not set to true in config file!
+2026-04-29 17:03:33 (INFO): step:3600/3600, q_loss:7.152282238006592, rewards:-50.24416732788086, queue:3.0246527194976807, delay:0.126303032040596, throughput:2322
+2026-04-29 17:03:33 (INFO): episode:39/80, real avg travel time:338.26473063973066
+saveReplay is not set to true in config file!
+2026-04-29 17:03:56 (INFO): step:3600/3600, q_loss:5.568058490753174, rewards:-57.48499298095703, queue:3.4399304389953613, delay:0.13228842616081238, throughput:2330
+2026-04-29 17:03:56 (INFO): episode:40/80, real avg travel time:348.17887205387206
+saveReplay is not set to true in config file!
+2026-04-29 17:04:18 (INFO): step:3600/3600, q_loss:4.778637886047363, rewards:-40.75471878051758, queue:2.4711804389953613, delay:0.1146162897348404, throughput:2328
+2026-04-29 17:04:18 (INFO): episode:41/80, real avg travel time:325.03619528619527
+saveReplay is not set to true in config file!
+2026-04-29 17:04:40 (INFO): step:3600/3600, q_loss:4.28062629699707, rewards:-41.682498931884766, queue:2.5451388359069824, delay:0.12519404292106628, throughput:2327
+2026-04-29 17:04:40 (INFO): episode:42/80, real avg travel time:326.92887205387206
+saveReplay is not set to true in config file!
+2026-04-29 17:05:02 (INFO): step:3600/3600, q_loss:4.014572620391846, rewards:-60.908973693847656, queue:3.4423611164093018, delay:0.12722080945968628, throughput:2328
+2026-04-29 17:05:02 (INFO): episode:43/80, real avg travel time:348.02272727272725
+saveReplay is not set to true in config file!
+2026-04-29 17:05:25 (INFO): step:3600/3600, q_loss:4.8504157066345215, rewards:-50.13805389404297, queue:2.934375047683716, delay:0.11970379948616028, throughput:2315
+2026-04-29 17:05:25 (INFO): episode:44/80, real avg travel time:335.05597643097644
+saveReplay is not set to true in config file!
+2026-04-29 17:05:47 (INFO): step:3600/3600, q_loss:5.400925159454346, rewards:-43.20379638671875, queue:2.5722222328186035, delay:0.11463584750890732, throughput:2324
+2026-04-29 17:05:47 (INFO): episode:45/80, real avg travel time:327.598063973064
+saveReplay is not set to true in config file!
+2026-04-29 17:06:09 (INFO): step:3600/3600, q_loss:6.475545883178711, rewards:-51.482032775878906, queue:3.0329861640930176, delay:0.11957013607025146, throughput:2315
+2026-04-29 17:06:09 (INFO): episode:46/80, real avg travel time:337.2260101010101
+saveReplay is not set to true in config file!
+2026-04-29 17:06:32 (INFO): step:3600/3600, q_loss:8.017454147338867, rewards:-43.52462387084961, queue:2.5649304389953613, delay:0.11471347510814667, throughput:2327
+2026-04-29 17:06:32 (INFO): episode:47/80, real avg travel time:327.7588383838384
+saveReplay is not set to true in config file!
+2026-04-29 17:06:54 (INFO): step:3600/3600, q_loss:7.500781059265137, rewards:-45.80537033081055, queue:2.6968750953674316, delay:0.11055276542901993, throughput:2319
+2026-04-29 17:06:54 (INFO): episode:48/80, real avg travel time:329.0046296296296
+saveReplay is not set to true in config file!
+2026-04-29 17:07:16 (INFO): step:3600/3600, q_loss:8.269739151000977, rewards:-37.20008850097656, queue:2.2760417461395264, delay:0.10869047045707703, throughput:2321
+2026-04-29 17:07:16 (INFO): episode:49/80, real avg travel time:319.60690235690237
+saveReplay is not set to true in config file!
+2026-04-29 17:07:38 (INFO): step:3600/3600, q_loss:7.127478122711182, rewards:-50.210269927978516, queue:2.8881945610046387, delay:0.11697546392679214, throughput:2329
+2026-04-29 17:07:38 (INFO): episode:50/80, real avg travel time:335.1132154882155
+saveReplay is not set to true in config file!
+2026-04-29 17:07:59 (INFO): step:3600/3600, q_loss:7.498104572296143, rewards:-43.95990753173828, queue:2.562847137451172, delay:0.11594229936599731, throughput:2326
+2026-04-29 17:07:59 (INFO): episode:51/80, real avg travel time:326.34175084175087
+saveReplay is not set to true in config file!
+2026-04-29 17:08:22 (INFO): step:3600/3600, q_loss:5.947763442993164, rewards:-36.14666748046875, queue:2.218402862548828, delay:0.10764950513839722, throughput:2331
+2026-04-29 17:08:22 (INFO): episode:52/80, real avg travel time:319.2260101010101
+saveReplay is not set to true in config file!
+2026-04-29 17:08:44 (INFO): step:3600/3600, q_loss:6.085866451263428, rewards:-32.74305725097656, queue:2.035069465637207, delay:0.10505640506744385, throughput:2332
+2026-04-29 17:08:44 (INFO): episode:53/80, real avg travel time:314.5989057239057
+saveReplay is not set to true in config file!
+2026-04-29 17:09:07 (INFO): step:3600/3600, q_loss:5.159050941467285, rewards:-35.33295822143555, queue:2.19201397895813, delay:0.11027142405509949, throughput:2333
+2026-04-29 17:09:07 (INFO): episode:54/80, real avg travel time:318.08880471380473
+saveReplay is not set to true in config file!
+2026-04-29 17:09:29 (INFO): step:3600/3600, q_loss:5.02362060546875, rewards:-32.861663818359375, queue:2.047569513320923, delay:0.10643941909074783, throughput:2330
+2026-04-29 17:09:29 (INFO): episode:55/80, real avg travel time:314.8030303030303
+saveReplay is not set to true in config file!
+2026-04-29 17:09:51 (INFO): step:3600/3600, q_loss:4.811587333679199, rewards:-31.384538650512695, queue:1.9815971851348877, delay:0.10316301882266998, throughput:2330
+2026-04-29 17:09:51 (INFO): episode:56/80, real avg travel time:312.82744107744105
+saveReplay is not set to true in config file!
+2026-04-29 17:10:13 (INFO): step:3600/3600, q_loss:5.006153106689453, rewards:-31.88638687133789, queue:2.0107638835906982, delay:0.10255654901266098, throughput:2333
+2026-04-29 17:10:13 (INFO): episode:57/80, real avg travel time:314.3068181818182
+saveReplay is not set to true in config file!
+2026-04-29 17:10:34 (INFO): step:3600/3600, q_loss:4.880616188049316, rewards:-31.06601905822754, queue:1.9326388835906982, delay:0.0999525710940361, throughput:2331
+2026-04-29 17:10:34 (INFO): episode:58/80, real avg travel time:312.1603535353535
+saveReplay is not set to true in config file!
+2026-04-29 17:10:56 (INFO): step:3600/3600, q_loss:4.945669174194336, rewards:-30.095836639404297, queue:1.886805534362793, delay:0.09999274462461472, throughput:2329
+2026-04-29 17:10:56 (INFO): episode:59/80, real avg travel time:310.89814814814815
+saveReplay is not set to true in config file!
+2026-04-29 17:11:17 (INFO): step:3600/3600, q_loss:4.915195941925049, rewards:-31.407867431640625, queue:1.9538193941116333, delay:0.10468292236328125, throughput:2333
+2026-04-29 17:11:17 (INFO): episode:60/80, real avg travel time:312.7449494949495
+saveReplay is not set to true in config file!
+2026-04-29 17:11:39 (INFO): step:3600/3600, q_loss:4.463523864746094, rewards:-29.634353637695312, queue:1.8579860925674438, delay:0.10045839846134186, throughput:2332
+2026-04-29 17:11:39 (INFO): episode:61/80, real avg travel time:310.57070707070704
+saveReplay is not set to true in config file!
+2026-04-29 17:12:01 (INFO): step:3600/3600, q_loss:4.150369167327881, rewards:-28.33176040649414, queue:1.7739583253860474, delay:0.09737223386764526, throughput:2329
+2026-04-29 17:12:01 (INFO): episode:62/80, real avg travel time:308.3640572390572
+saveReplay is not set to true in config file!
+2026-04-29 17:12:23 (INFO): step:3600/3600, q_loss:4.076498031616211, rewards:-28.690366744995117, queue:1.7947916984558105, delay:0.09696242958307266, throughput:2332
+2026-04-29 17:12:23 (INFO): episode:63/80, real avg travel time:309.0942760942761
+saveReplay is not set to true in config file!
+2026-04-29 17:12:44 (INFO): step:3600/3600, q_loss:3.6690785884857178, rewards:-28.680370330810547, queue:1.7815972566604614, delay:0.09615009278059006, throughput:2332
+2026-04-29 17:12:44 (INFO): episode:64/80, real avg travel time:309.11910774410774
+saveReplay is not set to true in config file!
+2026-04-29 17:13:05 (INFO): step:3600/3600, q_loss:3.618464469909668, rewards:-27.570741653442383, queue:1.7326388359069824, delay:0.0935320109128952, throughput:2331
+2026-04-29 17:13:05 (INFO): episode:65/80, real avg travel time:307.5563973063973
+saveReplay is not set to true in config file!
+2026-04-29 17:13:27 (INFO): step:3600/3600, q_loss:3.7159206867218018, rewards:-28.57314682006836, queue:1.7878472805023193, delay:0.09533508867025375, throughput:2331
+2026-04-29 17:13:27 (INFO): episode:66/80, real avg travel time:308.9107744107744
+saveReplay is not set to true in config file!
+2026-04-29 17:13:49 (INFO): step:3600/3600, q_loss:3.631577968597412, rewards:-28.7032413482666, queue:1.786805510520935, delay:0.09480027854442596, throughput:2328
+2026-04-29 17:13:49 (INFO): episode:67/80, real avg travel time:309.13257575757575
+saveReplay is not set to true in config file!
+2026-04-29 17:14:11 (INFO): step:3600/3600, q_loss:3.542339324951172, rewards:-27.258886337280273, queue:1.7076388597488403, delay:0.0908886268734932, throughput:2330
+2026-04-29 17:14:11 (INFO): episode:68/80, real avg travel time:306.85648148148147
+saveReplay is not set to true in config file!
+2026-04-29 17:14:32 (INFO): step:3600/3600, q_loss:3.3214566707611084, rewards:-26.671297073364258, queue:1.6690971851348877, delay:0.09238298237323761, throughput:2330
+2026-04-29 17:14:32 (INFO): episode:69/80, real avg travel time:306.31271043771045
+saveReplay is not set to true in config file!
+2026-04-29 17:14:54 (INFO): step:3600/3600, q_loss:3.3671414852142334, rewards:-27.201204299926758, queue:1.7010416984558105, delay:0.09162890166044235, throughput:2326
+2026-04-29 17:14:54 (INFO): episode:70/80, real avg travel time:306.7878787878788
+saveReplay is not set to true in config file!
+2026-04-29 17:15:15 (INFO): step:3600/3600, q_loss:3.140514850616455, rewards:-26.19342803955078, queue:1.646875023841858, delay:0.08897043764591217, throughput:2330
+2026-04-29 17:15:15 (INFO): episode:71/80, real avg travel time:305.37794612794613
+saveReplay is not set to true in config file!
+2026-04-29 17:15:37 (INFO): step:3600/3600, q_loss:3.116948366165161, rewards:-26.53750228881836, queue:1.6694444417953491, delay:0.09016813337802887, throughput:2326
+2026-04-29 17:15:37 (INFO): episode:72/80, real avg travel time:306.2192760942761
+saveReplay is not set to true in config file!
+2026-04-29 17:15:58 (INFO): step:3600/3600, q_loss:3.094278335571289, rewards:-27.763795852661133, queue:1.7472221851348877, delay:0.09429967403411865, throughput:2328
+2026-04-29 17:15:58 (INFO): episode:73/80, real avg travel time:307.51473063973066
+saveReplay is not set to true in config file!
+2026-04-29 17:16:20 (INFO): step:3600/3600, q_loss:3.340944528579712, rewards:-49.638423919677734, queue:2.7784721851348877, delay:0.1028934046626091, throughput:2329
+2026-04-29 17:16:20 (INFO): episode:74/80, real avg travel time:333.1494107744108
+saveReplay is not set to true in config file!
+2026-04-29 17:16:42 (INFO): step:3600/3600, q_loss:3.261281967163086, rewards:-30.552593231201172, queue:1.916319489479065, delay:0.09814413636922836, throughput:2329
+2026-04-29 17:16:42 (INFO): episode:75/80, real avg travel time:312.0004208754209
+saveReplay is not set to true in config file!
+2026-04-29 17:17:03 (INFO): step:3600/3600, q_loss:2.34955096244812, rewards:-26.732133865356445, queue:1.6927083730697632, delay:0.08815561980009079, throughput:2328
+2026-04-29 17:17:03 (INFO): episode:76/80, real avg travel time:306.4709595959596
+saveReplay is not set to true in config file!
+2026-04-29 17:17:25 (INFO): step:3600/3600, q_loss:1.9420076608657837, rewards:-25.805646896362305, queue:1.6274305582046509, delay:0.08657465875148773, throughput:2332
+2026-04-29 17:17:25 (INFO): episode:77/80, real avg travel time:305.4515993265993
+saveReplay is not set to true in config file!
+2026-04-29 17:17:47 (INFO): step:3600/3600, q_loss:2.0257041454315186, rewards:-26.406110763549805, queue:1.6746528148651123, delay:0.08610431104898453, throughput:2326
+2026-04-29 17:17:47 (INFO): episode:78/80, real avg travel time:306.20791245791247
+saveReplay is not set to true in config file!
+2026-04-29 17:18:09 (INFO): step:3600/3600, q_loss:2.0567948818206787, rewards:-24.274072647094727, queue:1.5423611402511597, delay:0.08257631212472916, throughput:2332
+2026-04-29 17:18:09 (INFO): episode:79/80, real avg travel time:302.92045454545456
+saveReplay is not set to true in config file!
+2026-04-29 17:18:20 (INFO): Final Travel Time is 306.9419, mean rewards: -27.0987, queue: 1.7087, delay: 0.0854, throughput: 2331
+2026-04-29 17:18:20 (INFO): Total time taken: 1734.364281654358

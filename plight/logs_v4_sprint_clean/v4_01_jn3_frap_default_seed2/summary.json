@@ -1,0 +1,23 @@
+{
+  "mtt": 666.9234,
+  "mth": 5993.0,
+  "mq": 85.9199,
+  "ar": 0.0,
+  "pe": 666.9234,
+  "episodes": 1,
+  "reward_final": -85.4458,
+  "delay_final": 0.3651,
+  "status": "ok",
+  "agent": "frap",
+  "dataset": "jn3",
+  "method": "frap",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 100,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 12027.163,
+  "returncode": 0,
+  "framework": "libsignal_official"
+}

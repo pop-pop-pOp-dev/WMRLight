@@ -1,0 +1,17 @@
+[source-pool] skipped (only baseline waves requested)
+[wave 0] launching 12 jobs with max_workers=2
+[done] wave=0 dataset=jn3 method=maxpressure tag=default seed=0 rc=0 mtt=421.2221
+[done] wave=0 dataset=jn3 method=maxpressure tag=default seed=1 rc=0 mtt=421.2221
+[done] wave=0 dataset=jn3 method=maxpressure tag=default seed=2 rc=0 mtt=421.2221
+[done] wave=0 dataset=ny16x3 method=maxpressure tag=default seed=0 rc=0 mtt=203.0765
+[done] wave=0 dataset=ny16x3 method=maxpressure tag=default seed=1 rc=0 mtt=203.0765
+[done] wave=0 dataset=nc24 method=maxpressure tag=default seed=0 rc=0 mtt=431.7632
+[done] wave=0 dataset=ny16x3 method=maxpressure tag=default seed=2 rc=0 mtt=203.0765
+[done] wave=0 dataset=nc24 method=maxpressure tag=default seed=1 rc=0 mtt=431.7632
+[done] wave=0 dataset=nc24 method=maxpressure tag=default seed=2 rc=0 mtt=431.7632
+[done] wave=0 dataset=lsr10x10 method=maxpressure tag=default seed=0 rc=0 mtt=433.3079
+[done] wave=0 dataset=lsr10x10 method=maxpressure tag=default seed=1 rc=0 mtt=433.3079
+[done] wave=0 dataset=lsr10x10 method=maxpressure tag=default seed=2 rc=0 mtt=433.3079
+[wave 1] launching 24 jobs with max_workers=2
+[done] wave=1 dataset=jn3 method=iql tag=default seed=0 rc=-15 mtt=None
+[done] wave=1 dataset=jn3 method=frap tag=default seed=0 rc=-15 mtt=None

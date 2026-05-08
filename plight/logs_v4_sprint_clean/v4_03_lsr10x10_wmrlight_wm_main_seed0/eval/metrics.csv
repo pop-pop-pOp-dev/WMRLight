@@ -1,0 +1,2 @@
+episode,avg_travel_time,throughput,avg_queue_length,mean_reward,running_vehicle_count,pending_vehicle_count,total_vehicle_count
+1,393.22883333333334,15974.0,5.238666749828392,-5.238666749828392,2066.0,0.0,18040.0

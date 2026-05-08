@@ -1,0 +1,12 @@
+{
+  "interval": 1.0,
+  "seed": 0,
+  "laneChange": false,
+  "dir": "/root/autodl-tmp/mbrl/plight/data/Hangzhou/4_4/",
+  "roadnetFile": "roadnet_4_4.json",
+  "flowFile": "hz3.json",
+  "rlTrafficLight": true,
+  "saveReplay": false,
+  "roadnetLogFile": "roadnetLogFile.json",
+  "replayLogFile": "replayLogFile.txt"
+}

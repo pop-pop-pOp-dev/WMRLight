@@ -1,0 +1,22 @@
+{
+  "mtt": null,
+  "mth": null,
+  "mq": null,
+  "ar": null,
+  "pe": null,
+  "episodes": 0,
+  "reward_final": null,
+  "status": "no_final_line",
+  "agent": "mplight",
+  "dataset": "hzbig",
+  "method": "mplight",
+  "tag": "default",
+  "seed": 2,
+  "episodes_requested": 80,
+  "steps": 3600,
+  "action_interval": 20,
+  "yellow_length": 3,
+  "elapsed_sec": 3.984,
+  "returncode": 1,
+  "framework": "libsignal_official"
+}

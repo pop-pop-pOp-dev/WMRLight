@@ -1,0 +1,17 @@
+[source-pool] 2 ckpts: ['plight_jn1_seed0', 'plight_jn2_seed0']
+[wave 3] launching 3 jobs with max_workers=3
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=1 rc=0 mtt=1689.7567280453259
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=2 rc=0 mtt=1687.1140226628895
+[done] wave=3 dataset=ny16x3 method=wmrlight tag=wm_main seed=0 rc=0 mtt=1601.2393767705382
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 481, in <module>
+    main()
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 471, in main
+    verdict = check_t2(rows)
+  File "/root/autodl-tmp/mbrl/plight/src/scripts/sprint_dispatcher.py", line 325, in check_t2
+    maxpressure = min(
+ValueError: min() arg is an empty sequence

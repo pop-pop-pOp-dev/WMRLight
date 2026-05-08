@@ -1,0 +1,12 @@
+{
+  "interval": 1.0,
+  "seed": 2,
+  "laneChange": false,
+  "dir": "/root/autodl-tmp/mbrl/plight/data/Jinan/3_4/",
+  "roadnetFile": "roadnet_3_4.json",
+  "flowFile": "jn3.json",
+  "rlTrafficLight": true,
+  "saveReplay": false,
+  "roadnetLogFile": "roadnetLogFile.json",
+  "replayLogFile": "replayLogFile.txt"
+}
